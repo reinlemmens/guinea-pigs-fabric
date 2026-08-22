@@ -2,14 +2,12 @@ package be.sweele.guineapigs.variant;
 
 import be.sweele.guineapigs.GuineaPigsMod;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.variant.PriorityProvider;
 import net.minecraft.world.entity.variant.SpawnContext;
+import net.minecraft.world.entity.variant.VariantUtils;
 
 import java.util.Optional;
 
@@ -22,21 +20,21 @@ public final class GuineaPigVariants {
     }
 
     /**
-     * Pick a coat for a natural spawn. The priority framework already handles
-     * biome matching and fallback, so this is a delegation, not a weighting loop.
+     * Pick a coat for a natural spawn. Vanilla's priority framework already
+     * handles biome matching and fallback, so this delegates rather than
+     * hand-rolling a weighting loop.
      */
-    public static Optional<Holder.Reference<GuineaPigVariant>> selectForSpawn(
-            RegistryAccess access, SpawnContext context, RandomSource random) {
-        return access.lookupOrThrow(REGISTRY_KEY)
-                .listElements()
-                .collect(java.util.stream.Collectors.collectingAndThen(
-                        java.util.stream.Collectors.toList(),
-                        list -> PriorityProvider.pick(list.stream(), Holder::value, random, context)));
+    public static Optional<Holder.Reference<GuineaPigVariant>> selectForSpawn(SpawnContext context) {
+        return VariantUtils.selectVariantToSpawn(context, REGISTRY_KEY);
     }
 
     /** Any coat at all, ignoring spawn conditions. Used by breeding mutations. */
-    public static Optional<Holder.Reference<GuineaPigVariant>> randomAny(
-            RegistryAccess access, RandomSource random) {
-        return access.lookupOrThrow(REGISTRY_KEY).getRandom(random);
+    public static Optional<Holder<GuineaPigVariant>> randomAny(RegistryAccess access, RandomSource random) {
+        return access.lookupOrThrow(REGISTRY_KEY).getRandom(random).map(h -> (Holder<GuineaPigVariant>) h);
+    }
+
+    /** Fallback when nothing else resolves, so the entity always has a coat. */
+    public static Holder<GuineaPigVariant> any(RegistryAccess access) {
+        return VariantUtils.getAny(access, REGISTRY_KEY);
     }
 }
