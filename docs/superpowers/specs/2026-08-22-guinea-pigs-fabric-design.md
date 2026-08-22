@@ -87,8 +87,9 @@ full weighted set — a mutation, so breeding has a point beyond replacement.
 - **Breeding food:** carrot, beetroot, dandelion — declared as an item tag so a
   datapack can extend it.
 - **Sitting:** shift-right-click a tamed guinea pig toggles sitting.
-- **Natural spawn:** `MobCategory.CREATURE` in Meadow and Plains biomes, group
-  size 2–4, registered through Fabric API biome modification.
+- **Natural spawn:** `MobCategory.CREATURE` in Meadow, Plains, Savanna, and
+  Sparse Jungle biomes, group size 2–4, registered through Fabric API biome
+  modification.
 - **Spawn egg** in the spawn-eggs creative tab.
 
 Explicitly out of scope for v1: carrying or riding, custom sounds, hutch or
@@ -129,7 +130,8 @@ reproducible rather than binary artifacts nobody can regenerate.
 2. Tame with a carrot; confirm the chance behaviour and particles.
 3. Breed two known coats; confirm the baby's coat descends from a parent.
 4. Shift-right-click; confirm sitting persists across a save and reload.
-5. Travel to a Meadow; confirm natural spawns appear in groups.
+5. Travel to each spawn biome — Meadow, Plains, Savanna, Sparse Jungle — and
+   confirm natural spawns appear in groups.
 6. Add a coat by dropping in one JSON and one PNG; confirm it loads without a
    rebuild.
 
