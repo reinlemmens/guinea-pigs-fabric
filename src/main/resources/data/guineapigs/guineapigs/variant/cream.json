@@ -1,0 +1,8 @@
+{
+  "asset_id": "guineapigs:entity/guinea_pig/cream",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 package be.sweele.guineapigs;
 
+import be.sweele.guineapigs.variant.GuineaPigVariant;
+import be.sweele.guineapigs.variant.GuineaPigVariants;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +18,11 @@ public class GuineaPigsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // Synced so datapack-added coats resolve on joining clients.
+        DynamicRegistries.registerSynced(
+                GuineaPigVariants.REGISTRY_KEY,
+                GuineaPigVariant.DIRECT_CODEC,
+                GuineaPigVariant.NETWORK_CODEC);
         LOGGER.info("Guinea Pigs loaded");
     }
 }

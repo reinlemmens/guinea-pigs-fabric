@@ -1,0 +1,15 @@
+{
+  "asset_id": "guineapigs:entity/guinea_pig/agouti",
+  "spawn_conditions": [
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#minecraft:is_savanna"
+      },
+      "priority": 1
+    },
+    {
+      "priority": 0
+    }
+  ]
+}

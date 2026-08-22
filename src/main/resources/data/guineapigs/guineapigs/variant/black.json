@@ -1,0 +1,8 @@
+{
+  "asset_id": "guineapigs:entity/guinea_pig/black",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

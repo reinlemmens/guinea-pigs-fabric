@@ -1,0 +1,15 @@
+{
+  "asset_id": "guineapigs:entity/guinea_pig/brindle",
+  "spawn_conditions": [
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "minecraft:sparse_jungle"
+      },
+      "priority": 1
+    },
+    {
+      "priority": 0
+    }
+  ]
+}

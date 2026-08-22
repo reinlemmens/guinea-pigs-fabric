@@ -1,0 +1,15 @@
+{
+  "asset_id": "guineapigs:entity/guinea_pig/tortoiseshell",
+  "spawn_conditions": [
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "minecraft:plains"
+      },
+      "priority": 1
+    },
+    {
+      "priority": 0
+    }
+  ]
+}
