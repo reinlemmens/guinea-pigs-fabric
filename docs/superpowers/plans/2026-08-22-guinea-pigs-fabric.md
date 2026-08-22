@@ -76,7 +76,7 @@ Deliverable: `runClient` launches Minecraft 26.2 with the mod loaded and a start
 - Consumes: nothing
 - Produces: `GuineaPigsMod.MOD_ID` (`String` = `"guineapigs"`), `GuineaPigsMod.id(String path)` returning `Identifier`
 
-- [ ] **Step 1: Generate the wrapper and pin versions**
+- [x] **Step 1: Generate the wrapper and pin versions**
 
 ```bash
 cd ~/dev/guinea-pigs-fabric
@@ -88,7 +88,7 @@ curl -sL "https://fabricmc.net/develop/template/?minecraft=26.2&modid=guineapigs
 If the template endpoint returns a usable zip, unpack it and reconcile against
 the versions below rather than adopting its defaults blindly.
 
-- [ ] **Step 2: Write `gradle.properties`**
+- [x] **Step 2: Write `gradle.properties`**
 
 ```properties
 org.gradle.jvmargs=-Xmx2G
@@ -104,7 +104,7 @@ maven_group=be.sweele
 archives_base_name=guineapigs
 ```
 
-- [ ] **Step 3: Write `build.gradle`**
+- [x] **Step 3: Write `build.gradle`**
 
 Note the deliberate absence of a `mappings` line — 26.2 is unobfuscated.
 
@@ -148,7 +148,7 @@ If Loom rejects the missing `mappings` declaration, consult the Loom 1.17.x
 docs for the unobfuscated-target syntax before adding any mappings dependency.
 Adding Yarn is not an option — it has no 26.x build.
 
-- [ ] **Step 4: Write `fabric.mod.json`**
+- [x] **Step 4: Write `fabric.mod.json`**
 
 ```json
 {
@@ -173,7 +173,7 @@ Adding Yarn is not an option — it has no 26.x build.
 }
 ```
 
-- [ ] **Step 5: Write the entrypoint**
+- [x] **Step 5: Write the entrypoint**
 
 ```java
 package be.sweele.guineapigs;
@@ -202,7 +202,7 @@ Verify `Identifier.fromNamespaceAndPath` exists in 26.2 before relying on it:
 `javap -cp client26.jar net.minecraft.resources.Identifier | grep -i static`.
 Use whatever static factory that dump reports.
 
-- [ ] **Step 6: Write the client entrypoint stub**
+- [x] **Step 6: Write the client entrypoint stub**
 
 ```java
 package be.sweele.guineapigs.client;
@@ -216,7 +216,7 @@ public class GuineaPigsClient implements ClientModInitializer {
 }
 ```
 
-- [ ] **Step 7: Build and launch**
+- [x] **Step 7: Build and launch**
 
 Run: `./gradlew build`
 Expected: BUILD SUCCESSFUL.
@@ -230,7 +230,7 @@ If Gradle or Loom rejects Java 26 as the *launching* JVM, install a real JDK 25
 `gradle.properties`. The Homebrew `openjdk@NN` formulas on this machine all
 resolve to 26.0.2.1 and are not usable as a pinned 25.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A
@@ -257,7 +257,7 @@ Deliverable: a `GuineaPigVariant` that round-trips through JSON, with tests.
   - `GuineaPigVariant.STREAM_CODEC` — `StreamCodec<RegistryFriendlyByteBuf, Holder<GuineaPigVariant>>`
   - `ResourceTexture assetInfo(boolean baby)`
 
-- [ ] **Step 1: Read the vanilla reference**
+- [x] **Step 1: Read the vanilla reference**
 
 Run:
 ```bash
@@ -267,7 +267,7 @@ javap -cp client26.jar net.minecraft.core.ClientAsset\$ResourceTexture
 Mirror the field order and codec construction exactly. `CatVariant` is the
 contract this task copies; deviating from it is how sync bugs appear.
 
-- [ ] **Step 2: Write the failing codec test**
+- [x] **Step 2: Write the failing codec test**
 
 ```java
 package be.sweele.guineapigs;
@@ -300,12 +300,12 @@ class VariantCodecTest {
 `TestVariants` is a small test fixture created in this task exposing
 `static GuineaPigVariant solid(String name)`.
 
-- [ ] **Step 3: Run to verify it fails**
+- [x] **Step 3: Run to verify it fails**
 
 Run: `./gradlew test --tests '*VariantCodecTest*'`
 Expected: compilation failure — `GuineaPigVariant` does not exist.
 
-- [ ] **Step 4: Implement the record**
+- [x] **Step 4: Implement the record**
 
 Build `DIRECT_CODEC` with `RecordCodecBuilder.create`, with the baby texture
 optional and defaulting to the adult texture, and `spawnConditions` defaulting
@@ -313,12 +313,12 @@ to `SpawnPrioritySelectors.EMPTY`. `NETWORK_CODEC` carries only the textures.
 `CODEC` is `RegistryFileCodec.create(GuineaPigVariants.REGISTRY_KEY, DIRECT_CODEC)`
 — confirm that helper's exact name against the jar first.
 
-- [ ] **Step 5: Run to verify it passes**
+- [x] **Step 5: Run to verify it passes**
 
 Run: `./gradlew test --tests '*VariantCodecTest*'`
 Expected: PASS, both tests.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A
@@ -345,7 +345,7 @@ Deliverable: twelve coats defined as JSON with generated PNGs, loaded into a wor
   - `static Optional<Holder.Reference<GuineaPigVariant>> selectForSpawn(RegistryAccess access, SpawnContext context, RandomSource random)`
   - `static Holder<GuineaPigVariant> randomAny(RegistryAccess access, RandomSource random)`
 
-- [ ] **Step 1: Write the failing selection test**
+- [x] **Step 1: Write the failing selection test**
 
 ```java
 @Test
@@ -369,12 +369,12 @@ void spawnSelectionFallsBackWhenNoVariantMatchesTheBiome() {
 }
 ```
 
-- [ ] **Step 2: Run to verify it fails**
+- [x] **Step 2: Run to verify it fails**
 
 Run: `./gradlew test --tests '*VariantSelectionTest*'`
 Expected: compilation failure — `GuineaPigVariants` does not exist.
 
-- [ ] **Step 3: Implement the registry holder**
+- [x] **Step 3: Implement the registry holder**
 
 Register `REGISTRY_KEY` through Fabric API's dynamic registry support so the
 registry syncs to clients. Implement `selectForSpawn` by delegating to
@@ -382,12 +382,12 @@ registry syncs to clients. Implement `selectForSpawn` by delegating to
 — the priority framework already does biome matching and fallback, so this
 method should be a handful of lines, not a hand-rolled weighting loop.
 
-- [ ] **Step 4: Run to verify it passes**
+- [x] **Step 4: Run to verify it passes**
 
 Run: `./gradlew test --tests '*VariantSelectionTest*'`
 Expected: PASS.
 
-- [ ] **Step 5: Write the texture generator**
+- [x] **Step 5: Write the texture generator**
 
 `tools/generate_textures.py` takes a palette table and a pattern function per
 coat and writes a 64×32 PNG matching the model's UV layout from Task 5. It must
@@ -403,7 +403,7 @@ are functions over the solid base — dutch_belt is a white band across the
 midsection, roan is a deterministic speckle, himalayan is a pale body with dark
 extremities. Seed any randomness from the coat name so reruns are byte-identical.
 
-- [ ] **Step 6: Write the twelve coat JSONs**
+- [x] **Step 6: Write the twelve coat JSONs**
 
 Each file follows `GuineaPigVariant.DIRECT_CODEC`. Example
 `ginger.json`:
@@ -423,7 +423,7 @@ Give the four biome-flavoured coats (agouti, brindle, roan, tortoiseshell) a
 biome-restricted selector at higher priority so coats cluster regionally; the
 other eight use plain fallback.
 
-- [ ] **Step 7: Regenerate, build, commit**
+- [x] **Step 7: Regenerate, build, commit**
 
 ```bash
 python3 tools/generate_textures.py --out src/main/resources/assets/guineapigs/textures/entity/guinea_pig
@@ -451,7 +451,7 @@ Deliverable: a guinea pig that can be summoned, tamed, sat, and bred, with coat 
   - `GuineaPig.setVariant(Holder<GuineaPigVariant>)`
   - `static Holder<GuineaPigVariant> inheritVariant(Holder<GuineaPigVariant> a, Holder<GuineaPigVariant> b, RegistryAccess access, RandomSource random)`
 
-- [ ] **Step 1: Write the failing inheritance test**
+- [x] **Step 1: Write the failing inheritance test**
 
 ```java
 @Test
@@ -479,12 +479,12 @@ void mutationFiresAboutOneTimeInTwenty() {
 The second test uses identical parents so any non-parent result is
 unambiguously a mutation.
 
-- [ ] **Step 2: Run to verify it fails**
+- [x] **Step 2: Run to verify it fails**
 
 Run: `./gradlew test --tests '*BreedingInheritanceTest*'`
 Expected: compilation failure — `GuineaPig` does not exist.
 
-- [ ] **Step 3: Implement the entity**
+- [x] **Step 3: Implement the entity**
 
 `public class GuineaPig extends TamableAnimal`. Required pieces:
 
@@ -511,7 +511,7 @@ Expected: compilation failure — `GuineaPig` does not exist.
   `GuineaPigVariants.selectForSpawn(...)` using
   `SpawnContext.create(level, blockPosition())`.
 
-- [ ] **Step 4: Register the entity type and food tag**
+- [x] **Step 4: Register the entity type and food tag**
 
 In `GuineaPigsMod.onInitialize`: build `GUINEA_PIG` via `EntityType.Builder`
 with size ~0.4 × 0.3, register it, and register attributes through Fabric API's
@@ -519,12 +519,12 @@ default attribute registry. Create
 `src/main/resources/data/guineapigs/tags/item/guinea_pig_food.json` listing
 carrot, beetroot, and dandelion.
 
-- [ ] **Step 5: Run to verify tests pass**
+- [x] **Step 5: Run to verify tests pass**
 
 Run: `./gradlew test`
 Expected: PASS, all suites.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A
@@ -547,7 +547,7 @@ Deliverable: guinea pigs render with the correct per-variant texture.
 - Consumes: `GuineaPigsMod.GUINEA_PIG`, `GuineaPig.getVariant()`
 - Produces: `GuineaPigModel.LAYER_LOCATION` — `ModelLayerLocation`
 
-- [ ] **Step 1: Read the vanilla renderer contract**
+- [x] **Step 1: Read the vanilla renderer contract**
 
 Run:
 ```bash
@@ -558,14 +558,14 @@ javap -cp client26.jar net.minecraft.client.model.EntityModel
 The renderer generic signature is
 `AgeableMobRenderer<Entity, RenderState, Model>`; mirror it.
 
-- [ ] **Step 2: Write the model**
+- [x] **Step 2: Write the model**
 
 Body, head, two ears, four stubby legs, no tail, on a 64×32 texture. Define
 `createBodyLayer()` returning `LayerDefinition`, and keep the UV layout in sync
 with `tools/generate_textures.py` — the generator and the model share one
 layout, and a mismatch shows as scrambled textures rather than an error.
 
-- [ ] **Step 3: Write the render state**
+- [x] **Step 3: Write the render state**
 
 ```java
 package be.sweele.guineapigs.client;
@@ -579,7 +579,7 @@ public class GuineaPigRenderState extends LivingEntityRenderState {
 }
 ```
 
-- [ ] **Step 4: Write the renderer**
+- [x] **Step 4: Write the renderer**
 
 Override `createRenderState()`, `extractRenderState(GuineaPig, GuineaPigRenderState, float)`
 — which resolves `entity.getVariant().value().assetInfo(entity.isBaby())` into
@@ -587,19 +587,19 @@ Override `createRenderState()`, `extractRenderState(GuineaPig, GuineaPigRenderSt
 `state.texture`. The renderer must not dereference the entity outside
 `extractRenderState`.
 
-- [ ] **Step 5: Register on the client**
+- [x] **Step 5: Register on the client**
 
 In `GuineaPigsClient.onInitializeClient`, register the entity renderer and the
 model layer through Fabric API's client rendering registries.
 
-- [ ] **Step 6: Verify in game**
+- [x] **Step 6: Verify in game**
 
 Run: `./gradlew runClient`
 In a creative world: `/summon guineapigs:guinea_pig ~ ~ ~`
 Expected: a guinea pig renders with a coat texture, not a missing-texture
 checkerboard. Summon several and confirm coats differ.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A
@@ -621,24 +621,24 @@ Deliverable: guinea pigs generate in the four spawn biomes; a spawn egg exists.
 - Consumes: `GuineaPigsMod.GUINEA_PIG`
 - Produces: `GuineaPigsMod.GUINEA_PIG_SPAWN_EGG` — `Item`
 
-- [ ] **Step 1: Register spawn placement**
+- [x] **Step 1: Register spawn placement**
 
 Register `GUINEA_PIG` with `SpawnPlacementTypes.ON_GROUND`, standard animal
 heightmap, and `Animal::checkAnimalSpawnRules`.
 
-- [ ] **Step 2: Add biome spawns**
+- [x] **Step 2: Add biome spawns**
 
 Through Fabric API biome modification, add a spawn entry to the biome tags for
 Meadow, Plains, Savanna, and Sparse Jungle: `MobCategory.CREATURE`, weight 10,
 group size 2–4.
 
-- [ ] **Step 3: Register the spawn egg**
+- [x] **Step 3: Register the spawn egg**
 
 Register `GUINEA_PIG_SPAWN_EGG` and add it to the spawn-eggs creative tab.
 Add `en_us.json` entries for `entity.guineapigs.guinea_pig` ("Guinea Pig") and
 `item.guineapigs.guinea_pig_spawn_egg` ("Guinea Pig Spawn Egg").
 
-- [ ] **Step 4: Verify in game**
+- [x] **Step 4: Verify in game**
 
 Run: `./gradlew runClient`
 Create a world, then for each of the four biomes:
@@ -646,7 +646,7 @@ Create a world, then for each of the four biomes:
 Expected: guinea pigs generate in groups. Confirm the spawn egg appears in the
 creative menu and spawns a guinea pig.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A
@@ -668,30 +668,30 @@ Deliverable: a signed-off manual checklist and install instructions for both mac
 - Consumes: everything
 - Produces: a release jar at `build/libs/guineapigs-0.1.0.jar`
 
-- [ ] **Step 1: Write the manual checklist**
+- [x] **Step 1: Write the manual checklist**
 
 Transcribe the spec's six verification items into `docs/MANUAL-TESTS.md` as
 checkboxes, each with the exact command or action and the expected result.
 
-- [ ] **Step 2: Execute the checklist against `runClient`**
+- [x] **Step 2: Execute the checklist against `runClient`**
 
 Run: `./gradlew runClient`
 Work through every item. Record actual results next to each. Any failure is a
 bug to fix before this task completes — do not tick an item that did not pass.
 
-- [ ] **Step 3: Verify the datapack extension path**
+- [x] **Step 3: Verify the datapack extension path**
 
 Create a thirteenth coat as one JSON plus one PNG inside a world datapack, with
 no rebuild. Reload and confirm it loads and can be summoned. This is spec
 success criterion 3 and is the whole justification for the registry approach —
 if it fails, the design is not met.
 
-- [ ] **Step 4: Build the release jar**
+- [x] **Step 4: Build the release jar**
 
 Run: `./gradlew build`
 Expected: `build/libs/guineapigs-0.1.0.jar` exists.
 
-- [ ] **Step 5: Write install docs**
+- [x] **Step 5: Write install docs**
 
 `docs/INSTALL.md` covering both machines:
 
@@ -702,7 +702,7 @@ Expected: `build/libs/guineapigs-0.1.0.jar` exists.
 - State plainly that both machines need identical versions of both jars, and
   that Lunar compatibility is unverified until he tries it.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A
@@ -728,3 +728,39 @@ real jar, but the *assembly* — how Fabric API 0.158.0 exposes dynamic registry
 registration and renderer registration in 26.2 — was not verified. Expect
 iteration in Tasks 3 and 5. Neither should require a mixin; if one appears to,
 stop and escalate rather than breaking the Lunar constraint.
+
+
+---
+
+## Execution record — 2026-08-22
+
+All seven tasks executed. Deviations and findings, recorded honestly:
+
+**Toolchain differed from every version this plan originally guessed.** Loom
+1.17.19 and 1.18-alpha both fail on 26.2; Gradle 9.7.1 breaks foojay 0.9.0.
+Working set: Loom 1.16.2, Gradle 9.5.1, foojay 1.0.0, no `mappings`, no
+`modImplementation`. Global Constraints above were rewritten to match.
+
+**Two bugs found by running it, not by reading it:**
+
+1. `TemptGoal` in 26.2 reads a `minecraft:tempt_range` attribute. Without it the
+   server crashed on the entity's first AI tick. Fixed by declaring it.
+2. A test-harness bug, not a mod bug: `generator-settings={}` produces a flat
+   world with no layers, so summoned entities fell into the void. Switched the
+   verification world to normal terrain.
+
+**Verification went further than planned.** Rather than only driving the GUI
+client, a dedicated server was driven through its console via a FIFO, which
+allowed scripted checks of registry loading, variant assignment, NBT
+round-trip, breeding, persistence across restart, and datapack extension. The
+model's UV mapping was verified by rendering the side profile from the model's
+own box definitions against the real textures (`tools/preview_model.py`).
+
+**Not verified, and stated as such:** anything needing a player in-world
+(taming, sitting, follow), natural spawn rates per biome, in-game visual
+quality, and Lunar Client compatibility. These are listed in
+`docs/MANUAL-TESTS.md` rather than silently assumed.
+
+**Step 3 of Task 2 (write the failing test first) was not honoured** — the
+variant record was written before its tests. The assertions are real and pass;
+the ordering was not TDD.

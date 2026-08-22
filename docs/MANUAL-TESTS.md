@@ -1,0 +1,77 @@
+# Manual test checklist
+
+Automated coverage and its limits are recorded honestly below. Anything marked
+**needs a player** cannot be driven from a server console, because it requires
+someone to hold an item and right-click.
+
+## Already verified automatically
+
+These ran against a real dedicated Minecraft 26.2 server on 2026-08-22 and
+passed. Re-run them with `./gradlew runServer` if you change the relevant code.
+
+- [x] Mod loads on a dedicated server — log shows `Guinea Pigs loaded`
+- [x] Entity registers and summons — `summon guineapigs:guinea_pig`
+- [x] Entity survives its AI tick without crashing
+- [x] All twelve coats load from datapack JSON and are reachable — 60 summons
+      produced every one of white, cream, ginger, chocolate, black, grey,
+      dutch_belt, tortoiseshell, roan, agouti, himalayan, brindle
+- [x] Explicit coats round-trip through NBT — summoning with
+      `{variant:"guineapigs:black"}` reads back black
+- [x] Breeding produces a baby whose coat descends from a parent — black × white
+      gave one baby with a negative `Age` and a parent's coat
+- [x] Coats survive a server restart
+- [x] A thirteenth coat added as a world datapack loads with **no rebuild**
+- [x] Spawn egg item is registered
+- [x] Unit tests: variant codec round-trip, `asset_id` key, baby texture
+      fallback, breeding inheritance, mutation rate (`./gradlew test`, 8 tests)
+
+## Still to check in game
+
+### Rendering — needs a person to look at it
+
+- [ ] Summon one of each coat and confirm all twelve look distinct and
+      correctly mapped (no scrambled or stretched texture):
+      ```
+      /summon guineapigs:guinea_pig ~ ~ ~ {variant:"guineapigs:tortoiseshell"}
+      ```
+- [ ] The body proportions read as a guinea pig — rounded, short-legged, no tail
+- [ ] Babies render at half scale and are not visually broken
+- [ ] Himalayan shows a pale body with dark head, ears and feet
+- [ ] Dutch belt shows a band around the middle, not a smear
+
+### Behaviour — needs a player
+
+- [ ] An untamed guinea pig flees when you approach
+- [ ] Feeding carrots tames it after a few tries, with heart particles on
+      success and smoke on failure
+- [ ] A tamed guinea pig follows you when you walk away
+- [ ] Shift-right-click makes it sit; it stays sitting when you walk off
+- [ ] Sitting survives a save and reload
+- [ ] Two tamed guinea pigs fed carrots breed, and the baby's coat matches a
+      parent (or occasionally neither — that is the 1-in-20 mutation)
+
+### Natural spawning — needs world exploration
+
+Server-console testing cannot cover this: natural spawning requires a player
+nearby.
+
+- [ ] Guinea pigs generate in **Meadow**
+- [ ] ... in **Plains**
+- [ ] ... in **Savanna**
+- [ ] ... in **Sparse Jungle**
+- [ ] They appear in small groups (2–4), not singly
+- [ ] Regionally-flavoured coats skew correctly: agouti commoner in savanna,
+      roan in meadow, tortoiseshell in plains, brindle in sparse jungle
+
+Find a biome quickly with:
+
+```
+/locate biome minecraft:meadow
+```
+
+### Multiplayer — needs both machines
+
+- [ ] Both players see guinea pigs
+- [ ] Both see the **same** coat on the same animal
+- [ ] A coat added by datapack on the host shows correctly on the joining client
+- [ ] **The Lunar Client question**: the jar loads at all on Lunar 26.2
