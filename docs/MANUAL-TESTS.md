@@ -25,6 +25,14 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
 - [x] Unit tests: variant codec round-trip, `asset_id` key, baby texture
       fallback, breeding inheritance, mutation rate (`./gradlew test`, 8 tests)
 
+### Added after first play test, verified on a server
+
+- [x] Loot table drops raw guinea pig — `/loot spawn` produced one
+- [x] A guinea pig killed while on fire drops **cooked** meat — produced 2
+- [x] Herd behaviour clumps them — mean nearest-neighbour spacing fell from
+      6.2 to 1.6 blocks over two minutes and stayed there
+- [x] Smelting, smoking and campfire recipes load without error
+
 ## Still to check in game
 
 ### Rendering — needs a person to look at it
@@ -35,9 +43,18 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
       /summon guineapigs:guinea_pig ~ ~ ~ {variant:"guineapigs:tortoiseshell"}
       ```
 - [ ] The body proportions read as a guinea pig — rounded, short-legged, no tail
-- [ ] Babies render at half scale and are not visually broken
+- [ ] Babies render noticeably smaller (60%) and are not visually broken
+- [ ] Eyes, nose and pink inner ears read correctly on the head
+- [ ] Ears sit on the sides of the head, not on top
 - [ ] Himalayan shows a pale body with dark head, ears and feet
 - [ ] Dutch belt shows a band around the middle, not a smear
+
+### Items — needs a player
+
+- [ ] Spawn egg appears in the Spawn Eggs creative tab and works
+- [ ] Raw and cooked guinea pig appear under Food and Drinks
+- [ ] Raw guinea pig cooks in a furnace, smoker and on a campfire
+- [ ] Killing one drops meat
 
 ### Behaviour — needs a player
 
@@ -47,6 +64,7 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
 - [ ] A tamed guinea pig follows you when you walk away
 - [ ] Shift-right-click makes it sit; it stays sitting when you walk off
 - [ ] Sitting survives a save and reload
+- [ ] A lone guinea pig walks back towards the others
 - [ ] Two tamed guinea pigs fed carrots breed, and the baby's coat matches a
       parent (or occasionally neither — that is the 1-in-20 mutation)
 

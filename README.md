@@ -9,12 +9,17 @@ work, not a port: no code or art is taken from it.
 
 ## What it adds
 
-- A tameable guinea pig that spawns in Meadow, Plains, Savanna and Sparse Jungle
-- Twelve coats — six solids and six patterns, generated from one script
+- A tameable guinea pig that spawns in Meadow, Plains, Savanna and Sparse
+  Jungle, in groups of 3–6
+- Twelve coats — six solids and six patterns, generated from one script, with
+  eyes, nose and pink inner ears
+- Herd behaviour: a lone guinea pig walks back to its nearest own kind
 - Taming with carrots, roughly one try in three
 - Breeding with carrot, beetroot or dandelion; the baby inherits a parent's
-  coat, with a 1-in-20 chance of a different one
+  coat, with a 1-in-20 chance of a different one. Babies render at 60%
 - Shift-right-click a tamed guinea pig to make it sit
+- Raw and cooked guinea pig, cookable in furnace, smoker or campfire, and
+  dropped already cooked if the animal dies burning
 - A spawn egg
 
 No carrying, no custom sounds, no hutch blocks. Deliberately.
@@ -44,6 +49,13 @@ Regenerate the coat textures after editing palettes or patterns:
 
 ```bash
 python3 tools/generate_textures.py --out src/main/resources/assets/guineapigs/textures/entity/guinea_pig
+```
+
+Item icons, and a rendered side/front preview to check the UV mapping without
+launching the game:
+
+```bash
+python3 tools/generate_item_icons.py --out src/main/resources/assets/guineapigs/textures/item
 ```
 
 The generator is deterministic — same input, byte-identical output.
