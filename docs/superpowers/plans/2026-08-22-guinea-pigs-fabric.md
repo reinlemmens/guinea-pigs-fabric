@@ -15,7 +15,18 @@
 
 - Minecraft **26.2** exactly. Fabric Loader **0.19.3**. Fabric API **0.158.0+26.2**.
 - Java toolchain **25** (26.2's manifest declares `javaVersion.majorVersion: 25`).
-- **No mappings block in Loom** — 26.2 ships unobfuscated.
+- **Fabric Loom 1.16.2**, **Gradle 9.5.1**, **foojay-resolver-convention 1.0.0**.
+  These are verified working, not guesses — Loom 1.17.19 and 1.18-alpha both
+  fail on 26.2, Gradle 9.7.1 breaks foojay 0.9.0, and Fabric API and ModMenu
+  both build 26.x on exactly this pairing. Do not "upgrade" them.
+- **No `mappings` declaration and no `modImplementation`** — 26.2 is
+  unobfuscated, so Loom's remap layer does not exist. Use plain
+  `implementation` for Fabric Loader and Fabric API, as Fabric API's own build
+  does. Declaring `mappings` fails the build.
+- Variant JSON keys, read from the 26.2 jar's constant pool: `asset_id`,
+  `baby_asset_id`, `spawn_conditions`. A `ResourceTexture` id of
+  `guineapigs:entity/guinea_pig/ginger` resolves to the texture file
+  `assets/guineapigs/textures/entity/guinea_pig/ginger.png`.
 - **No mixins.** Lunar Client compatibility depends on this. If a task seems to need one, stop and escalate.
 - Mod id `guineapigs`. Java package `be.sweele.guineapigs`.
 - `ResourceLocation` does not exist; the type is `net.minecraft.resources.Identifier`.
