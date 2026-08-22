@@ -6,7 +6,7 @@
 
 **Architecture:** One `TamableAnimal` subclass carrying a `Holder<GuineaPigVariant>` in synced entity data. Coats are entries in a custom dynamic registry loaded from datapack JSON, following the exact pattern vanilla uses for `CatVariant`. Rendering extracts the variant's texture into a render state; the renderer never reads the entity. No mixins anywhere.
 
-**Tech Stack:** Java 25, Gradle + Fabric Loom 1.17.19, Fabric Loader 0.19.3, Fabric API 0.158.0+26.2, Minecraft 26.2 (unobfuscated — no mappings layer), JUnit 5, Python 3 + Pillow for texture generation.
+**Tech Stack:** Java 25, Gradle 9.5.1 + Fabric Loom 1.16.2, Fabric Loader 0.19.3, Fabric API 0.158.0+26.2, Minecraft 26.2 (unobfuscated — no mappings layer), JUnit 5, Python 3 standard library for texture generation (no image library).
 
 **Spec:** `docs/superpowers/specs/2026-08-22-guinea-pigs-fabric-design.md`
 **API ground truth:** `docs/superpowers/specs/2026-08-22-mc-26.2-api-notes.md` — read this before Task 2. Every signature below was verified against the real 26.2 jar; do not substitute remembered APIs from older versions.
@@ -55,7 +55,6 @@
 | `src/main/resources/data/guineapigs/guineapigs/variant/*.json` | Twelve coat definitions |
 | `src/main/resources/assets/guineapigs/textures/entity/guinea_pig/*.png` | Twelve generated textures |
 | `tools/generate_textures.py` | Texture generator — palettes and patterns |
-| `src/test/java/.../VariantSelectionTest.java` | Weighted/priority selection, fallback |
 | `src/test/java/.../BreedingInheritanceTest.java` | Parent inheritance, mutation rate |
 | `src/test/java/.../VariantCodecTest.java` | JSON round-trip |
 | `docs/INSTALL.md` | Install steps for both machines |
@@ -760,6 +759,11 @@ own box definitions against the real textures (`tools/preview_model.py`).
 (taming, sitting, follow), natural spawn rates per biome, in-game visual
 quality, and Lunar Client compatibility. These are listed in
 `docs/MANUAL-TESTS.md` rather than silently assumed.
+
+**`VariantSelectionTest` was dropped.** `selectForSpawn` turned out to be a
+one-line delegation to vanilla's `VariantUtils.selectVariantToSpawn`, so a unit
+test would have been testing Minecraft, not this mod. Coat selection is instead
+covered end-to-end on a real server: 60 summons produced all twelve coats.
 
 **Step 3 of Task 2 (write the failing test first) was not honoured** — the
 variant record was written before its tests. The assertions are real and pass;
