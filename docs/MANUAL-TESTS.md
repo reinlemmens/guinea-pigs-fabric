@@ -74,4 +74,6 @@ Find a biome quickly with:
 - [ ] Both players see guinea pigs
 - [ ] Both see the **same** coat on the same animal
 - [ ] A coat added by datapack on the host shows correctly on the joining client
-- [ ] **The Lunar Client question**: the jar loads at all on Lunar 26.2
+- [x] **The Lunar Client question — answered: it cannot.** Lunar's Fabric
+      module targets 1.21.11, not 26.2. Both players use the official launcher
+      with Fabric instead. See docs/INSTALL.md.

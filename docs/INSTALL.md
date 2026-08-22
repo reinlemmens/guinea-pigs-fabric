@@ -34,22 +34,30 @@ Download Fabric API for 26.2 from <https://modrinth.com/mod/fabric-api>.
 Your vanilla 26.2 installation is untouched — Fabric is a separate entry in the
 launcher, and you can switch back at any time.
 
-## Son — Lunar Client
+## Son — also the official launcher, not Lunar
 
-Lunar supports custom Fabric mods on 1.16.5+ through its Fabric add-on.
+**Lunar Client cannot run this mod.** Checked on 2026-08-22: Lunar's Fabric
+module targets **Minecraft 1.21.11**, not 26.2. Its bundled modpack pins
+`minecraft: 1.21.11` and ships 1.21.11 builds of Fabric API, Sodium and Iris.
+1.21.11 is the last obfuscated Minecraft version — the same point where Yarn
+mappings stopped — so Lunar's Fabric support has not crossed into the 26.x era
+even though Fabric Loader and Fabric API have.
 
-1. Open the Lunar Client launcher and select version **26.2**.
-2. Open the **Mods** section for that version.
-3. Drag both jars into the window.
-4. Make sure both are enabled (the checkbox next to each).
-5. Launch, open a single-player world, then **Open to LAN**.
+Dropping this jar into `~/.lunarclient/profiles/*/mods/` fails: `fabric.mod.json`
+requires `"minecraft": "26.2"`, so the loader refuses to load it.
 
-**This is the one step nobody has verified yet.** Lunar's own documentation
-says not every mod works with it. Guinea Pigs is a plain content mod with no
-mixins, which is the kind most likely to load, but the only way to know is to
-try. If Lunar refuses it, the fallback is installing Fabric through the
-official launcher on his side too — which costs him his Lunar features, so try
-Lunar first.
+So his side is the same as Rein's: Fabric through the official Minecraft
+launcher, both jars in the mods folder. On Windows that folder is:
+
+```
+%APPDATA%\.minecraft\mods
+```
+
+He keeps Lunar installed for anything else; it is a separate launcher and this
+does not interfere with it. He just cannot use it for this world.
+
+If Lunar later ships a Fabric module for 26.x, this jar will work there
+unmodified — nothing in it depends on the launcher.
 
 ## Playing together
 
