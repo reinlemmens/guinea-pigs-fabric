@@ -4,10 +4,13 @@ import be.sweele.guineapigs.entity.GuineaPig;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.Identifier;
 
 public class GuineaPigRenderer
         extends AgeableMobRenderer<GuineaPig, GuineaPigRenderState, GuineaPigModel> {
+
+    private static final float BABY_SCALE = 0.6F;
 
     public GuineaPigRenderer(EntityRendererProvider.Context context,
                              ModelLayerLocation adultLayer,
@@ -34,5 +37,17 @@ public class GuineaPigRenderer
     @Override
     public Identifier getTextureLocation(GuineaPigRenderState state) {
         return state.texture;
+    }
+
+    /**
+     * Babies render at 60%. AgeableMobRenderer only swaps models, and ours is
+     * the same geometry for both ages, so the size difference happens here.
+     */
+    @Override
+    protected void scale(GuineaPigRenderState state, PoseStack poses) {
+        if (state.isBaby) {
+            poses.scale(BABY_SCALE, BABY_SCALE, BABY_SCALE);
+        }
+        super.scale(state, poses);
     }
 }

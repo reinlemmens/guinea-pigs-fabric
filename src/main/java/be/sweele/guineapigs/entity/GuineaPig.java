@@ -26,6 +26,7 @@ import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -70,7 +71,7 @@ public class GuineaPig extends TamableAnimal {
         return TamableAnimal.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.22D)
-                .add(Attributes.FOLLOW_RANGE, 10.0D)
+                .add(Attributes.FOLLOW_RANGE, 24.0D)
                 // TemptGoal reads this every tick in 26.2; without it the
                 // server crashes on the entity's first AI step.
                 .add(Attributes.TEMPT_RANGE, 10.0D);
@@ -93,9 +94,12 @@ public class GuineaPig extends TamableAnimal {
         this.goalSelector.addGoal(4, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.1D, stack -> stack.is(FOOD_TAG), false));
         this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.1D, 6.0F, 2.0F));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.9D));
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
+        // Herd animals: a lone guinea pig walks back to its own kind.
+        this.goalSelector.addGoal(7, new StayWithHerdGoal(this, 1.0D, 6.0D, 3.0D, 16.0D));
+        this.goalSelector.addGoal(8, new FollowParentGoal(this, 1.1D));
+        this.goalSelector.addGoal(9, new WaterAvoidingRandomStrollGoal(this, 0.9D));
+        this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(11, new RandomLookAroundGoal(this));
     }
 
     // --- variant state -----------------------------------------------------

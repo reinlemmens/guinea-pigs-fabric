@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Generate guinea pig coat textures.
 
-Twelve coats from one generator, so they stay visually consistent and a
-thirteenth is a one-line change. No third-party dependencies: PNGs are written
-with zlib and struct directly.
+Face-aware: every cube face is filled individually, so patterns follow the
+animal's body rather than the flat unwrap, and facial features land on the
+correct faces. No third-party dependencies — PNGs are written with zlib.
 
-The UV layout here MUST match GuineaPigModel.java. Both derive from LAYOUT
-below; if you move a box in one, move it in the other.
+The box definitions here MUST match GuineaPigModel.java. Both derive from
+BOXES below; move a box in one and move it in the other.
 
 Usage:
     python3 tools/generate_textures.py --out <dir>
@@ -19,52 +19,66 @@ import zlib
 
 WIDTH, HEIGHT = 64, 32
 
-# Unwrapped box regions, (x, y, w, h). Mirrors GuineaPigModel's UV origins.
-#   body 6w x 5h x 10d  -> 2*(10+6) = 32 wide, 10+5 = 15 tall
-#   head 5w x 5h x 5d   -> 2*(5+5)  = 20 wide, 5+5  = 10 tall
-#   ear  2w x 2h x 1d   -> 2*(1+2)  = 6 wide,  1+2  = 3 tall
-#   leg  2w x 3h x 2d   -> 2*(2+2)  = 8 wide,  2+3  = 5 tall
-LAYOUT = {
-    "body": (0, 0, 32, 15),
-    "head": (32, 0, 20, 10),
-    "ear_l": (52, 0, 6, 3),
-    "ear_r": (52, 4, 6, 3),
-    "leg_fl": (0, 16, 8, 5),
-    "leg_fr": (10, 16, 8, 5),
-    "leg_bl": (20, 16, 8, 5),
-    "leg_br": (30, 16, 8, 5),
+# name -> (texOffs u, texOffs v, w, h, d) — identical to GuineaPigModel.
+BOXES = {
+    "body":   (0, 0, 6, 5, 10),
+    "head":  (32, 0, 5, 5, 5),
+    "ear_l": (52, 0, 1, 2, 2),
+    "ear_r": (52, 5, 1, 2, 2),
+    "leg_fl": (0, 16, 2, 3, 2),
+    "leg_fr": (10, 16, 2, 3, 2),
+    "leg_bl": (20, 16, 2, 3, 2),
+    "leg_br": (30, 16, 2, 3, 2),
 }
 
-EXTREMITIES = ("head", "ear_l", "ear_r", "leg_fl", "leg_fr", "leg_bl", "leg_br")
+HEAD_PARTS = ("head", "ear_l", "ear_r")
 LEGS = ("leg_fl", "leg_fr", "leg_bl", "leg_br")
+EXTREMITIES = HEAD_PARTS + LEGS
 
-# Base coat colours, plus the secondary used by patterned coats.
+
+def faces(u, v, w, h, d):
+    """Minecraft's box unwrap, as six (x, y, w, h) rects."""
+    return {
+        "top":    (u + d,         v,     w, d),
+        "bottom": (u + d + w,     v,     w, d),
+        "east":   (u,             v + d, d, h),
+        "north":  (u + d,         v + d, w, h),
+        "west":   (u + d + w,     v + d, d, h),
+        "south":  (u + d + w + d, v + d, w, h),
+    }
+
+
+# Base coat plus the secondary colour each pattern uses.
 PALETTE = {
-    "white":        ((0xEE, 0xE8, 0xDE), (0xD4, 0xCA, 0xBB)),
-    "cream":        ((0xE8, 0xD2, 0xA0), (0xCB, 0xB0, 0x77)),
-    "ginger":       ((0xC2, 0x6B, 0x2E), (0x99, 0x4D, 0x1C)),
-    "chocolate":    ((0x6B, 0x45, 0x2B), (0x4A, 0x2E, 0x1B)),
-    "black":        ((0x33, 0x2E, 0x2C), (0x1E, 0x1B, 0x1A)),
-    "grey":         ((0x8A, 0x86, 0x82), (0x66, 0x63, 0x60)),
-    "dutch_belt":   ((0x4A, 0x3A, 0x30), (0xEE, 0xE8, 0xDE)),
+    "white":         ((0xEE, 0xE8, 0xDE), (0xC9, 0xBF, 0xB2)),
+    "cream":         ((0xE8, 0xD2, 0xA0), (0xC4, 0xA5, 0x6C)),
+    "ginger":        ((0xC2, 0x6B, 0x2E), (0x8E, 0x46, 0x18)),
+    "chocolate":     ((0x6B, 0x45, 0x2B), (0x45, 0x2A, 0x18)),
+    "black":         ((0x3A, 0x34, 0x31), (0x20, 0x1C, 0x1A)),
+    "grey":          ((0x8A, 0x86, 0x82), (0x5E, 0x5B, 0x58)),
+    "dutch_belt":    ((0x4A, 0x3A, 0x30), (0xEE, 0xE8, 0xDE)),
     "tortoiseshell": ((0xC2, 0x6B, 0x2E), (0x33, 0x2E, 0x2C)),
-    "roan":         ((0x7A, 0x6E, 0x66), (0xDD, 0xD6, 0xCC)),
-    "agouti":       ((0x8A, 0x6B, 0x3F), (0x4A, 0x38, 0x22)),
-    "himalayan":    ((0xEE, 0xE8, 0xDE), (0x3A, 0x2E, 0x2A)),
-    "brindle":      ((0x9A, 0x5E, 0x2E), (0x4A, 0x2E, 0x1B)),
+    "roan":          ((0x6E, 0x63, 0x5C), (0xE0, 0xD9, 0xD0)),
+    "agouti":        ((0x8A, 0x6B, 0x3F), (0x40, 0x30, 0x1C)),
+    "himalayan":     ((0xEE, 0xE8, 0xDE), (0x3A, 0x2E, 0x2A)),
+    "brindle":       ((0x9A, 0x5E, 0x2E), (0x40, 0x28, 0x16)),
 }
 
-# Which pattern function each coat uses.
 PATTERN = {
     "white": "solid", "cream": "solid", "ginger": "solid",
     "chocolate": "solid", "black": "solid", "grey": "solid",
-    "dutch_belt": "belt", "tortoiseshell": "patches", "roan": "speckle",
-    "agouti": "ticking", "himalayan": "points", "brindle": "stripes",
+    "dutch_belt": "belt", "tortoiseshell": "patches", "roan": "roan",
+    "agouti": "agouti", "himalayan": "points", "brindle": "brindle",
 }
+
+EYE_DARK = (0x14, 0x10, 0x10)
+EYE_SHINE = (0xF2, 0xF0, 0xEC)
+NOSE = (0xD9, 0x9A, 0x9A)
+INNER_EAR = (0xC9, 0x8C, 0x8C)
 
 
 def rng(seed):
-    """Deterministic LCG, so reruns are byte-identical."""
+    """Deterministic LCG so reruns are byte-identical."""
     state = seed & 0xFFFFFFFF
 
     def nxt():
@@ -75,111 +89,158 @@ def rng(seed):
 
 
 def seed_of(name):
-    return sum((i + 1) * ord(c) for i, c in enumerate(name))
+    return sum((i + 1) * ord(c) for i, c in enumerate(name)) * 7919
 
 
 def shade(colour, factor):
     return tuple(max(0, min(255, int(c * factor))) for c in colour)
 
 
-def solid(px, region, base, alt, rand, part):
-    x, y, w, h = region
+def put(px, x, y, colour):
+    if 0 <= y < HEIGHT and 0 <= x < WIDTH:
+        px[y][x] = tuple(colour[:3]) + (255,)
+
+
+def fill(px, rect, colour):
+    x, y, w, h = rect
     for j in range(y, y + h):
         for i in range(x, x + w):
-            # Faint vertical shading so flat coats aren't dead flat.
-            px[j][i] = shade(base, 1.0 - 0.06 * ((j - y) / max(1, h - 1)))
+            put(px, i, j, colour)
 
 
-def belt(px, region, base, alt, rand, part):
-    """White band around the midsection; extremities stay base."""
-    solid(px, region, base, alt, rand, part)
+# --- pattern painters: (px, part, face, rect, base, alt, rand) ---------------
+
+def solid(px, part, face, rect, base, alt, rand):
+    x, y, w, h = rect
+    # Top faces catch light, undersides sit in shadow.
+    lit = {"top": 1.06, "bottom": 0.86}.get(face, 1.0)
+    for j in range(y, y + h):
+        for i in range(x, x + w):
+            put(px, i, j, shade(base, lit - 0.05 * ((j - y) / max(1, h - 1))))
+
+
+def belt(px, part, face, rect, base, alt, rand):
+    """Dutch marking: a pale band around the middle of the body."""
+    solid(px, part, face, rect, base, alt, rand)
     if part != "body":
         return
-    x, y, w, h = region
-    band_start = x + int(w * 0.38)
-    band_end = x + int(w * 0.62)
-    for j in range(y, y + h):
-        for i in range(band_start, band_end):
-            px[j][i] = shade(alt, 1.0 - 0.06 * ((j - y) / max(1, h - 1)))
+    x, y, w, h = rect
+    if face in ("east", "west"):
+        # width runs along the body's length (z): band is a vertical stripe.
+        for j in range(y, y + h):
+            for i in range(x + int(w * 0.40), x + int(w * 0.62)):
+                put(px, i, j, shade(alt, 1.0 - 0.05 * ((j - y) / max(1, h - 1))))
+    elif face in ("top", "bottom"):
+        # height runs along the body's length (z): band is a horizontal stripe.
+        for j in range(y + int(h * 0.40), y + int(h * 0.62)):
+            for i in range(x, x + w):
+                put(px, i, j, alt)
 
 
-def patches(px, region, base, alt, rand, part):
-    """Tortoiseshell: irregular blocks of the secondary colour."""
-    solid(px, region, base, alt, rand, part)
-    x, y, w, h = region
-    for _ in range(max(2, (w * h) // 40)):
-        px0 = x + int(rand() * w)
-        py0 = y + int(rand() * h)
-        pw = 2 + int(rand() * 4)
-        ph = 2 + int(rand() * 3)
-        for j in range(py0, min(py0 + ph, y + h)):
-            for i in range(px0, min(px0 + pw, x + w)):
-                px[j][i] = alt
+def patches(px, part, face, rect, base, alt, rand):
+    """Tortoiseshell: irregular blocks of the second colour."""
+    solid(px, part, face, rect, base, alt, rand)
+    x, y, w, h = rect
+    for _ in range(max(1, (w * h) // 12)):
+        bw = 1 + int(rand() * 3)
+        bh = 1 + int(rand() * 3)
+        bx = x + int(rand() * max(1, w - bw))
+        by = y + int(rand() * max(1, h - bh))
+        for j in range(by, min(by + bh, y + h)):
+            for i in range(bx, min(bx + bw, x + w)):
+                put(px, i, j, alt)
 
 
-def speckle(px, region, base, alt, rand, part):
-    """Roan: dense single-pixel mix of base and secondary."""
-    x, y, w, h = region
+def roan(px, part, face, rect, base, alt, rand):
+    """Roan: white hairs mixed evenly through a dark coat."""
+    x, y, w, h = rect
     for j in range(y, y + h):
         for i in range(x, x + w):
-            px[j][i] = alt if rand() < 0.42 else base
+            put(px, i, j, alt if rand() < 0.40 else shade(base, 0.95 + 0.1 * rand()))
 
 
-def ticking(px, region, base, alt, rand, part):
-    """Agouti: banded hairs, read as fine horizontal ticking."""
-    x, y, w, h = region
+def agouti(px, part, face, rect, base, alt, rand):
+    """Agouti: banded hairs, darker along the spine."""
+    x, y, w, h = rect
     for j in range(y, y + h):
         for i in range(x, x + w):
             t = rand()
-            if (i + j) % 3 == 0 and t < 0.7:
-                px[j][i] = alt
-            else:
-                px[j][i] = shade(base, 0.95 + 0.1 * t)
+            spine = face == "top" and abs((i - x) - (w - 1) / 2) < 1.2
+            c = alt if (spine or ((i + j) % 3 == 0 and t < 0.65)) else base
+            put(px, i, j, shade(c, 0.95 + 0.1 * t))
 
 
-def points(px, region, base, alt, rand, part):
+def points(px, part, face, rect, base, alt, rand):
     """Himalayan: pale body, dark head, ears and feet."""
-    if part in EXTREMITIES:
-        solid(px, region, alt, base, rand, part)
-    else:
-        solid(px, region, base, alt, rand, part)
+    solid(px, part, face, rect, alt if part in EXTREMITIES else base, base, rand)
 
 
-def stripes(px, region, base, alt, rand, part):
-    """Brindle: irregular vertical striping."""
-    x, y, w, h = region
-    for i in range(x, x + w):
-        striped = rand() < 0.35
-        for j in range(y, y + h):
-            px[j][i] = alt if striped else shade(base, 0.96 + 0.08 * rand())
+def brindle(px, part, face, rect, base, alt, rand):
+    """Brindle: irregular striping along the body."""
+    x, y, w, h = rect
+    across = face in ("top", "bottom")
+    for k in range(w if not across else h):
+        striped = rand() < 0.34
+        if across:
+            for i in range(x, x + w):
+                put(px, i, y + k, alt if striped else shade(base, 0.96 + 0.08 * rand()))
+        else:
+            for j in range(y, y + h):
+                put(px, x + k, j, alt if striped else shade(base, 0.96 + 0.08 * rand()))
 
 
-PATTERN_FN = {
-    "solid": solid, "belt": belt, "patches": patches, "speckle": speckle,
-    "ticking": ticking, "points": points, "stripes": stripes,
-}
+PAINTER = {"solid": solid, "belt": belt, "patches": patches,
+           "roan": roan, "agouti": agouti, "points": points, "brindle": brindle}
 
 
-def build(name):
-    base, alt = PALETTE[name]
-    fn = PATTERN_FN[PATTERN[name]]
-    rand = rng(seed_of(name))
-    # Transparent background; only the unwrapped regions get pixels.
+def add_features(px):
+    """Eyes, nose and inner ears. Drawn last so no pattern covers them."""
+    hf = faces(*BOXES["head"])
+
+    # Eyes sit on the sides of the head, mirrored so both look forward.
+    ex, ey, ew, eh = hf["east"]
+    put(px, ex + 1, ey + 1, EYE_DARK)
+    put(px, ex + 1, ey + 2, EYE_DARK)
+    put(px, ex + 2, ey + 1, EYE_SHINE)
+
+    wx, wy, ww, wh = hf["west"]
+    put(px, wx + ww - 2, wy + 1, EYE_DARK)
+    put(px, wx + ww - 2, wy + 2, EYE_DARK)
+    put(px, wx + ww - 3, wy + 1, EYE_SHINE)
+
+    # Nose and mouth on the front face.
+    nx, ny, nw, nh = hf["north"]
+    put(px, nx + nw // 2, ny + 2, NOSE)
+    put(px, nx + nw // 2 - 1, ny + 3, shade(NOSE, 0.7))
+    put(px, nx + nw // 2 + 1, ny + 3, shade(NOSE, 0.7))
+
+    # Inner ears.
+    for ear in ("ear_l", "ear_r"):
+        ef = faces(*BOXES[ear])
+        bx, by, bw, bh = ef["north"]
+        for j in range(by, by + bh):
+            for i in range(bx, bx + bw):
+                put(px, i, j, INNER_EAR)
+
+
+def build(coat):
+    base, alt = PALETTE[coat]
+    painter = PAINTER[PATTERN[coat]]
+    rand = rng(seed_of(coat))
     px = [[(0, 0, 0, 0)] * WIDTH for _ in range(HEIGHT)]
-    for part, region in LAYOUT.items():
-        fn(px, region, base, alt, rand, part)
+    for part, box in BOXES.items():
+        for face, rect in faces(*box).items():
+            painter(px, part, face, rect, base, alt, rand)
+    add_features(px)
     return px
 
 
 def write_png(path, px):
     raw = bytearray()
     for row in px:
-        raw.append(0)  # filter type 0
+        raw.append(0)
         for pixel in row:
-            if len(pixel) == 3:
-                raw += bytes(pixel) + b"\xff"
-            else:
-                raw += bytes(pixel)
+            raw += bytes(pixel) if len(pixel) == 4 else bytes(pixel) + b"\xff"
 
     def chunk(tag, data):
         c = struct.pack(">I", len(data)) + tag + data
@@ -189,7 +250,7 @@ def write_png(path, px):
     png += chunk(b"IHDR", struct.pack(">IIBBBBB", WIDTH, HEIGHT, 8, 6, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(bytes(raw), 9))
     png += chunk(b"IEND", b"")
-    path.write_bytes(png)
+    pathlib.Path(path).write_bytes(png)
 
 
 def main():

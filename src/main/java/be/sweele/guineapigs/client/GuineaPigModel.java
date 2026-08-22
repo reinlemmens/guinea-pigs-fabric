@@ -48,12 +48,12 @@ public class GuineaPigModel extends EntityModel<GuineaPigRenderState> {
                 CubeListBuilder.create().texOffs(32, 0).addBox(-2.5F, -3.5F, -5.0F, 5.0F, 5.0F, 5.0F),
                 PartPose.offset(0.0F, 19.5F, -5.0F));
 
-        // ears 2w x 2h x 1d at UV (52,0) and (52,4)
+        // ears 1w x 2h x 2d at UV (52,0) and (52,5), on the sides of the head
         head.addOrReplaceChild("ear_l",
-                CubeListBuilder.create().texOffs(52, 0).addBox(0.5F, -5.5F, -2.0F, 2.0F, 2.0F, 1.0F),
+                CubeListBuilder.create().texOffs(52, 0).addBox(2.5F, -3.2F, -2.5F, 1.0F, 2.0F, 2.0F),
                 PartPose.ZERO);
         head.addOrReplaceChild("ear_r",
-                CubeListBuilder.create().texOffs(52, 4).addBox(-2.5F, -5.5F, -2.0F, 2.0F, 2.0F, 1.0F),
+                CubeListBuilder.create().texOffs(52, 5).addBox(-3.5F, -3.2F, -2.5F, 1.0F, 2.0F, 2.0F),
                 PartPose.ZERO);
 
         // legs 2w x 3h x 2d at UV (0,16) (10,16) (20,16) (30,16)

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "guineapigs:raw_guinea_pig",
+  "result": { "id": "guineapigs:cooked_guinea_pig" }
+}
