@@ -35,3 +35,8 @@ processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
+
+// Lets the harness feed commands to the dev server's console for verification.
+tasks.named('runServer') {
+    standardInput = System.in
+}

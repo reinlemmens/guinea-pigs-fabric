@@ -70,7 +70,10 @@ public class GuineaPig extends TamableAnimal {
         return TamableAnimal.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.22D)
-                .add(Attributes.FOLLOW_RANGE, 10.0D);
+                .add(Attributes.FOLLOW_RANGE, 10.0D)
+                // TemptGoal reads this every tick in 26.2; without it the
+                // server crashes on the entity's first AI step.
+                .add(Attributes.TEMPT_RANGE, 10.0D);
     }
 
     @Override
