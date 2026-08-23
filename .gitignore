@@ -1,5 +1,7 @@
-build/
-.gradle/
-run/
 *.class
 .DS_Store
+.gradle/
+build/
+logs/
+mods/
+run/
