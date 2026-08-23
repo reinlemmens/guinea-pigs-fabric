@@ -63,6 +63,9 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
 - [ ] The one you set down has the same coat, name, age and owner as before
 - [ ] A carried guinea pig survives being put in a chest and taken out again
 - [ ] Picking up a baby gives back a baby, not an adult
+- [ ] While held, the guinea pig appears on your shoulder with the right coat
+- [ ] It sits at a sensible height — not floating, not sunk into your neck
+- [ ] Other players see it on your shoulder too
 - [ ] Sneak + right-click still toggles sitting
 - [ ] Right-clicking a sitting guinea pig pets it — hearts, squeak, no spam when
       the button is held

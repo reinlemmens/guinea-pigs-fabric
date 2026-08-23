@@ -46,6 +46,8 @@ public class GuineaPigInHandItem extends Item {
             stack.set(DataComponents.ENTITY_DATA,
                     TypedEntityData.of(GuineaPigsMod.GUINEA_PIG, tag));
         }
+        pig.getVariant().unwrapKey().ifPresent(key ->
+                stack.set(GuineaPigsMod.COAT, key.identifier()));
         if (pig.hasCustomName()) {
             stack.set(DataComponents.CUSTOM_NAME, pig.getCustomName());
         }

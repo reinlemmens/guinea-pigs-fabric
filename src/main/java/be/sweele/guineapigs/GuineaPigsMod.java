@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -73,6 +74,19 @@ public class GuineaPigsMod implements ModInitializer {
             new Item(new Item.Properties()
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build())
                     .setId(COOKED_GUINEA_PIG_KEY)));
+
+    /**
+     * The coat of a carried guinea pig, as a plain id. The whole animal lives
+     * in the vanilla entity_data component, but that one is not sent to
+     * clients, and the shoulder layer needs to know which texture to draw.
+     */
+    public static final DataComponentType<Identifier> COAT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            id("coat"),
+            DataComponentType.<Identifier>builder()
+                    .persistent(Identifier.CODEC)
+                    .networkSynchronized(Identifier.STREAM_CODEC)
+                    .build());
 
     public static final ResourceKey<Item> GUINEA_PIG_IN_HAND_KEY =
             ResourceKey.create(Registries.ITEM, id("guinea_pig_in_hand"));
