@@ -92,6 +92,7 @@ Find a biome quickly with:
 - [ ] Both players see guinea pigs
 - [ ] Both see the **same** coat on the same animal
 - [ ] A coat added by datapack on the host shows correctly on the joining client
-- [x] **The Lunar Client question — answered: it cannot.** Lunar's Fabric
-      module targets 1.21.11, not 26.2. Both players use the official launcher
-      with Fabric instead. See docs/INSTALL.md.
+- [x] **The Lunar Client question — answered: it works.** Lunar launches
+      "Lunar Client 26.2 with Fabric" and loads this mod; `guineapigs` appears
+      in its resource pack list with no errors. An earlier note claiming the
+      opposite was wrong. See docs/INSTALL.md.

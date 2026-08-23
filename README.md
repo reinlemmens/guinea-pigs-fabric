@@ -27,8 +27,9 @@ No carrying, no custom sounds, no hutch blocks. Deliberately.
 ## Install
 
 See [docs/INSTALL.md](docs/INSTALL.md). Short version: Fabric API and this jar,
-on every machine that plays together, via the official launcher with Fabric.
-Lunar Client cannot run it — its Fabric module is still on 1.21.11.
+on every machine that plays together. Works with the official launcher and with
+Lunar Client — pick Lunar 26, version 26.2, loader Fabric. Lunar already bundles
+Fabric API, so it needs only this jar.
 
 ## Build
 

@@ -34,30 +34,42 @@ Download Fabric API for 26.2 from <https://modrinth.com/mod/fabric-api>.
 Your vanilla 26.2 installation is untouched — Fabric is a separate entry in the
 launcher, and you can switch back at any time.
 
-## Son — also the official launcher, not Lunar
+## Son — Lunar Client works
 
-**Lunar Client cannot run this mod.** Checked on 2026-08-22: Lunar's Fabric
-module targets **Minecraft 1.21.11**, not 26.2. Its bundled modpack pins
-`minecraft: 1.21.11` and ships 1.21.11 builds of Fabric API, Sodium and Iris.
-1.21.11 is the last obfuscated Minecraft version — the same point where Yarn
-mappings stopped — so Lunar's Fabric support has not crossed into the 26.x era
-even though Fabric Loader and Fabric API have.
+Verified on 2026-08-23 by actually running it: Lunar Client launches
+**"Lunar Client 26.2 with Fabric"**, and this mod loads inside it.
 
-Dropping this jar into `~/.lunarclient/profiles/*/mods/` fails: `fabric.mod.json`
-requires `"minecraft": "26.2"`, so the loader refuses to load it.
+An earlier note in this repo claimed the opposite. That was wrong — it was
+inferred from a single launch that happened to be on 1.21.11, not from what
+Lunar offers. Lunar's version picker has a **Lunar 26** entry whose version
+dropdown includes 26.2, with Fabric selectable as a loader.
 
-So his side is the same as Rein's: Fabric through the official Minecraft
-launcher, both jars in the mods folder. On Windows that folder is:
+Steps:
 
-```
-%APPDATA%\.minecraft\mods
-```
+1. Open Lunar Client and go to the version picker (the chevron beside
+   **Launch Game**).
+2. Pick the **Lunar 26** card.
+3. Set **Version** to **26.2**.
+4. Make sure **Fabric** is selected under **Loaders** (the second icon, next
+   to the grass block).
+5. Launch once. That creates the profile folder.
+6. Drop `guineapigs-0.1.0.jar` into:
 
-He keeps Lunar installed for anything else; it is a separate launcher and this
-does not interfere with it. He just cannot use it for this world.
+   ```
+   ~/.lunarclient/profiles/26/mods/fabric-26.2/
+   ```
 
-If Lunar later ships a Fabric module for 26.x, this jar will work there
-unmodified — nothing in it depends on the launcher.
+   On Windows the equivalent is `%USERPROFILE%\.lunarclient\profiles\26\mods\fabric-26.2\`.
+   You can also drag it in through Lunar's own Mods panel.
+7. Relaunch. A mod added while the game is running is not picked up.
+
+**He does not need to install Fabric API separately.** Lunar's 26.2 Fabric
+profile already ships `fabric-api-0.158.0+26.2`, the exact version this mod is
+built against. Only this one jar is needed on his side.
+
+Lunar's profile has a toggle between an **isolated profile** and **using global
+.minecraft**. With the global setting it shares worlds and mods with the normal
+launcher, which is convenient if he also uses that.
 
 ## Playing together
 
