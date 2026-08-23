@@ -10,6 +10,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -50,6 +51,13 @@ public class GuineaPig extends TamableAnimal {
     public static final int TAME_CHANCE_DENOMINATOR = 3;
     /** A bred baby rolls a coat outside its parents' this often. */
     public static final int MUTATION_CHANCE_DENOMINATOR = 20;
+    /** Ticks between pets, so holding the button does not spam hearts. */
+    private static final int PET_COOLDOWN_TICKS = 20;
+    /** Offset that lifts a carried guinea pig to about chest height. */
+    private static final net.minecraft.world.phys.Vec3 CARRY_OFFSET =
+            new net.minecraft.world.phys.Vec3(0.0D, -1.0D, -0.35D);
+
+    private int petCooldown;
 
     public static final TagKey<net.minecraft.world.item.Item> FOOD_TAG =
             TagKey.create(net.minecraft.core.registries.Registries.ITEM, GuineaPigsMod.id("guinea_pig_food"));
@@ -154,20 +162,102 @@ public class GuineaPig extends TamableAnimal {
             return InteractionResult.PASS;
         }
 
-        // Tamed: food still breeds and heals, so only bare hands toggle sitting.
+        // Tamed: food still breeds and heals, so bare hands drive everything else.
         if (this.isFood(held)) {
             return super.mobInteract(player, hand);
         }
-        if (this.isOwnedBy(player)) {
-            if (!this.level().isClientSide()) {
-                this.setOrderedToSit(!this.isOrderedToSit());
-                this.jumping = false;
-                this.navigation.stop();
+        if (this.isOwnedBy(player) && held.isEmpty()) {
+            if (player.isShiftKeyDown()) {
+                if (!this.level().isClientSide()) {
+                    this.stopRiding();
+                    this.setOrderedToSit(!this.isOrderedToSit());
+                    this.jumping = false;
+                    this.navigation.stop();
+                }
+                return InteractionResult.SUCCESS;
             }
-            return InteractionResult.SUCCESS;
+            if (this.isOrderedToSit() || this.isInSittingPose()) {
+                return this.pet();
+            }
+            return this.pickUp(player);
         }
         return super.mobInteract(player, hand);
     }
+
+    // --- carrying and petting ---------------------------------------------
+
+    /** Hearts and a squeak. Cosmetic only — petting does not affect taming. */
+    private InteractionResult pet() {
+        if (!this.level().isClientSide()) {
+            if (this.petCooldown > 0) {
+                return InteractionResult.CONSUME;
+            }
+            this.petCooldown = PET_COOLDOWN_TICKS;
+            this.level().broadcastEntityEvent(this, (byte) 7);
+            // Closest vanilla squeak to a guinea pig's wheek.
+            this.playSound(SoundEvents.RABBIT_AMBIENT, 0.7F, 1.5F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private InteractionResult pickUp(Player player) {
+        if (!this.level().isClientSide()) {
+            if (isCarrying(player)) {
+                // One at a time; otherwise they stack into a tower.
+                return InteractionResult.CONSUME;
+            }
+            this.setOrderedToSit(false);
+            this.navigation.stop();
+            this.startRiding(player, true, false);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** True when this player already has a guinea pig aboard. */
+    public static boolean isCarrying(Player player) {
+        for (net.minecraft.world.entity.Entity passenger : player.getPassengers()) {
+            if (passenger instanceof GuineaPig) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isBeingCarried() {
+        return this.getVehicle() instanceof Player;
+    }
+
+    /**
+     * Where the animal sits on its carrier. The player's own attachment point
+     * cannot be changed without a mixin, but a passenger may offset itself,
+     * which is enough to lift it to chest height.
+     */
+    @Override
+    public net.minecraft.world.phys.Vec3 getVehicleAttachmentPoint(net.minecraft.world.entity.Entity vehicle) {
+        if (vehicle instanceof Player) {
+            return CARRY_OFFSET;
+        }
+        return super.getVehicleAttachmentPoint(vehicle);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.petCooldown > 0) {
+            this.petCooldown--;
+        }
+        if (!this.level().isClientSide() && this.getVehicle() instanceof Player carrier) {
+            // Sneaking sets the animal down; also bail out of anything unsafe.
+            if (carrier.isShiftKeyDown()
+                    || carrier.isInWater()
+                    || carrier.isPassenger()
+                    || carrier.isSleeping()
+                    || !carrier.isAlive()) {
+                this.stopRiding();
+            }
+        }
+    }
+
 
     // --- breeding ----------------------------------------------------------
 

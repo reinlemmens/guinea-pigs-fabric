@@ -56,6 +56,18 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
 - [ ] Raw guinea pig cooks in a furnace, smoker and on a campfire
 - [ ] Killing one drops meat
 
+### Carrying and petting — needs a player
+
+- [ ] Right-clicking a tamed guinea pig with an empty hand picks it up
+- [ ] It rides at a sensible height — not inside your head, not at your ankles
+- [ ] Sneaking sets it down, and it lands somewhere reachable
+- [ ] You cannot pick up a second one while carrying
+- [ ] Entering water, a boat or a bed sets it down rather than glitching
+- [ ] Sneak + right-click still toggles sitting
+- [ ] Right-clicking a sitting guinea pig pets it — hearts, squeak, no spam when
+      the button is held
+- [ ] Another player cannot pick up or pet a guinea pig they do not own
+
 ### Behaviour — needs a player
 
 - [ ] An untamed guinea pig flees when you approach

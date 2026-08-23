@@ -20,12 +20,15 @@ work, not a port: no code or art is taken from it.
 - Taming with carrots, roughly one try in three
 - Breeding with carrot, beetroot or dandelion; the baby inherits a parent's
   coat, with a 1-in-20 chance of a different one. Babies render at 60%
-- Shift-right-click a tamed guinea pig to make it sit
-- Raw and cooked guinea pig, cookable in furnace, smoker or campfire, and
-  dropped already cooked if the animal dies burning
+- **Right-click** a tamed guinea pig with an empty hand to **pick it up** — it
+  rides along at chest height. **Sneak** to set it down. One at a time.
+- **Sneak + right-click** to make it **sit**; the same again stands it up
+- **Right-click a sitting** guinea pig to **pet** it — hearts and a squeak
+- Raw and cooked guinea pig — served on a skewer, cookable in furnace, smoker
+  or campfire, and dropped already cooked if the animal dies burning
 - A spawn egg
 
-No carrying, no custom sounds, no hutch blocks. Deliberately.
+No custom sounds and no hutch blocks. Deliberately.
 
 ## Install
 

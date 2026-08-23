@@ -123,6 +123,22 @@ Guinea pigs also generate naturally in **Meadow**, **Plains**, **Savanna** and
 
 ---
 
+## Controls
+
+| Action | Input |
+|---|---|
+| Tame | Right-click with a carrot, roughly one try in three |
+| Pick up / carry | Right-click with an empty hand |
+| Put down | Sneak while carrying |
+| Sit / stand | Sneak + right-click |
+| Pet | Right-click a **sitting** guinea pig |
+| Breed | Feed two of them a carrot, beetroot or dandelion |
+
+Only the owner can pick up, sit or pet a tamed guinea pig. Carrying one is
+interrupted by entering water, boarding a boat or going to sleep.
+
+---
+
 ## Playing together
 
 Whoever hosts the world needs the mod, and so does everyone joining. That

@@ -128,6 +128,22 @@ Jungle**, in groepen van 3–6.
 
 ---
 
+## Bediening
+
+| Handeling | Invoer |
+|---|---|
+| Temmen | Rechtsklik met een wortel, ongeveer één op drie |
+| Oppakken / dragen | Rechtsklik met lege hand |
+| Neerzetten | Sluipen terwijl je draagt |
+| Zitten / opstaan | Sluipen + rechtsklik |
+| Aaien | Rechtsklik op een **zittende** cavia |
+| Fokken | Geef er twee een wortel, biet of paardenbloem |
+
+Alleen de eigenaar kan een tamme cavia oppakken, laten zitten of aaien. Dragen
+stopt zodra je het water in gaat, in een boot stapt of gaat slapen.
+
+---
+
 ## Samen spelen
 
 Wie de wereld host heeft de mod nodig, en iedereen die meedoet ook. Dat geldt

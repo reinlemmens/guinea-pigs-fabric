@@ -35,24 +35,51 @@ def put(px, x, y, c):
         px[y][x] = c if len(c) == 4 else c + (255,)
 
 
-def meat(base, edge, fat, seed):
-    """A rounded cut of meat with a paler rim and a bone nub."""
+def skewer(base, edge, char, seed, cooked):
+    """Guinea pig on a spit — cuy is traditionally roasted whole on a stick.
+
+    Deliberately not a generic meat blob: at inventory size that reads as beef
+    or a porkchop, and the point is to be distinguishable at a glance.
+    """
     px = blank()
     rand = rng(seed)
-    cx, cy, rx, ry = 7.5, 8.5, 5.2, 4.6
+    stick = (0x6B, 0x4F, 0x2E)
+    stick_lit = (0x8A, 0x68, 0x3E)
+
+    # Diagonal skewer from bottom-left to top-right.
+    for t in range(16):
+        x, y = t, 15 - t
+        put(px, x, y, stick_lit if t % 3 else stick)
+        if x + 1 < SIZE:
+            put(px, x + 1, y, stick)
+
+    # The body: a fat oval threaded on the middle of the stick.
+    # rx is thickness across the stick, ry is length along it.
+    cx, cy, rx, ry = 8.0, 7.6, 3.1, 5.0
     for y in range(SIZE):
         for x in range(SIZE):
-            dx, dy = (x - cx) / rx, (y - cy) / ry
-            d = dx * dx + dy * dy
-            if d <= 1.0:
-                shade = 1.0 - 0.18 * (y - 4) / 12
-                c = base if d < 0.62 else edge
-                jitter = 0.94 + 0.12 * rand()
-                put(px, x, y, tuple(min(255, int(v * shade * jitter)) for v in c))
-    # Bone sticking out of the top-left.
-    for (x, y) in ((4, 3), (5, 3), (4, 4), (5, 4), (5, 2)):
-        put(px, x, y, fat)
-    put(px, 6, 4, tuple(int(v * 0.85) for v in fat))
+            # Rotate the sample point 45 degrees so the body lies along the stick.
+            dx0, dy0 = x - cx, y - cy
+            dx = (dx0 + dy0) * 0.7071
+            dy = (dy0 - dx0) * 0.7071
+            if (dx / rx) ** 2 + (dy / ry) ** 2 <= 1.0:
+                edgeish = (dx / rx) ** 2 + (dy / ry) ** 2 > 0.55
+                c = edge if edgeish else base
+                shade = 1.0 - 0.16 * (y - 3) / 12
+                put(px, x, y, tuple(max(0, min(255, int(v * shade * (0.95 + 0.1 * rand()))))
+                                    for v in c))
+
+    if cooked:
+        # Char bands running across the roast, perpendicular to the stick.
+        for offset in (-3, 0, 3):
+            for k in range(-2, 3):
+                mx = int(cx + offset * 0.7071 + k * 0.7071)
+                my = int(cy - offset * 0.7071 + k * 0.7071)
+                put(px, mx, my, char)
+    else:
+        # Raw: paler marbling so it reads as uncooked.
+        for (mx, my) in ((7, 6), (10, 9), (6, 8), (9, 5)):
+            put(px, mx, my, tuple(min(255, int(v * 1.16)) for v in base))
     return px
 
 
@@ -74,8 +101,10 @@ def spawn_egg(base, spot, seed):
 
 
 ICONS = {
-    "raw_guinea_pig":      lambda: meat((0xC4, 0x6E, 0x74), (0xA2, 0x51, 0x5A), (0xE8, 0xDF, 0xCE), 11),
-    "cooked_guinea_pig":   lambda: meat((0x8A, 0x53, 0x2C), (0x6A, 0x3C, 0x1E), (0xE8, 0xDF, 0xCE), 29),
+    "raw_guinea_pig": lambda: skewer(
+        (0xCE, 0x7C, 0x82), (0xAB, 0x5B, 0x63), (0x5A, 0x33, 0x2C), 11, cooked=False),
+    "cooked_guinea_pig": lambda: skewer(
+        (0xA9, 0x6A, 0x33), (0x7E, 0x48, 0x1F), (0x4A, 0x2A, 0x14), 29, cooked=True),
     "guinea_pig_spawn_egg": lambda: spawn_egg((0xC2, 0x6B, 0x2E), (0xEE, 0xE8, 0xDE), 47),
 }
 
