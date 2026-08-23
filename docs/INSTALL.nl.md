@@ -149,9 +149,20 @@ stopt zodra je het water in gaat, in een boot stapt of gaat slapen.
 Wie de wereld host heeft de mod nodig, en iedereen die meedoet ook. Dat geldt
 voor een echte server, voor "Open to LAN" vanuit singleplayer, en voor Lunar.
 
-Iedereen moet **dezelfde versie** van de mod draaien. Verschilt die, dan krijg
-je een mislukte verbinding of ontbrekende dieren in plaats van een duidelijke
-foutmelding.
+Iedereen moet **dezelfde versie** van de mod draaien.
+
+**De kopie van de host bepaalt het gedrag.** Temmen, fokken, dragen en loot
+draaien allemaal server-side, dus in andermans wereld telt zíjn jar, niet die
+van jou. Draait de host een oudere versie, dan gebeuren nieuwere features
+gewoon niet, ook al heb jij ze.
+
+De twee foutrichtingen verschillen:
+
+| Situatie | Gevolg |
+|---|---|
+| Host heeft de mod, iemand die inkomt niet | Die speler wordt **eruit gegooid** — Fabric weigert met "Received unknown remote registry entries from server" |
+| Host heeft de mod niet, jij wel | Verbinden lukt, maar er is **geen enkele cavia** |
+| Allebei wel, verschillende versie | Verbinden lukt, zolang geen van beide versies items of dieren heeft toegevoegd of weggehaald. Het gedrag volgt de host |
 
 Voor een eigen server: zet de jar in de `mods`-map van de server, samen met
 Fabric API, op een Fabric-server voor 26.2.

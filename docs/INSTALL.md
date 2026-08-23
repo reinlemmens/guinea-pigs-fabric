@@ -145,8 +145,20 @@ Whoever hosts the world needs the mod, and so does everyone joining. That
 applies to a dedicated server, to "Open to LAN" from single player, and to
 Lunar.
 
-Everyone must run the **same version** of the mod. A mismatch shows up as a
-failed connection or missing animals rather than a clear error.
+Everyone must run the **same version** of the mod.
+
+**The host's copy decides how things behave.** Taming, breeding, carrying and
+loot all run server-side, so in someone else's world it is their jar that
+matters, not yours. If the host runs an older version, features added in a
+newer one simply do not happen, even if you have it.
+
+The two failure directions are not the same:
+
+| Situation | Result |
+|---|---|
+| Host has the mod, a joining player does not | That player is **disconnected** — Fabric refuses with "Received unknown remote registry entries from server" |
+| Host does not have the mod, a joining player does | Connects fine, but there are **no guinea pigs at all** |
+| Both have it, different versions | Connects, as long as neither version added or removed items or entities. Behaviour follows the host |
 
 For a dedicated server, put the jar in the server's `mods` folder alongside
 Fabric API, on a Fabric server for 26.2.
