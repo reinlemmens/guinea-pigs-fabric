@@ -1,5 +1,7 @@
 # Installing Guinea Pigs
 
+***English** · [Nederlands](INSTALL.nl.md)*
+
 You need **Minecraft Java Edition 26.2**. Not Bedrock, not another version — the
 mod refuses to load on anything else.
 

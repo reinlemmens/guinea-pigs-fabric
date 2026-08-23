@@ -1,5 +1,7 @@
 # Guinea Pigs
 
+***English** · [Nederlands](README.nl.md)*
+
 Tameable guinea pigs for **Minecraft 26.2**, Fabric. Twelve coats, defined as
 data so a thirteenth needs one JSON file and one PNG — no rebuild.
 
