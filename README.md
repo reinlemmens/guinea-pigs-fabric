@@ -4,7 +4,8 @@ Tameable guinea pigs for **Minecraft 26.2**, Fabric. Twelve coats, defined as
 data so a thirteenth needs one JSON file and one PNG — no rebuild.
 
 Built because [Giddy Guinea Pigs](https://www.curseforge.com/minecraft/mc-mods/giddy-guinea-pigs)
-is Forge 1.20.1 only and has no 26.2 equivalent from anyone. This is original
+is Forge 1.20.1 only, and at the time of writing no guinea pig mod existed for
+26.2 at all. This is original
 work, not a port: no code or art is taken from it.
 
 ## What it adds

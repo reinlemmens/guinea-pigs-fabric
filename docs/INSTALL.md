@@ -1,84 +1,161 @@
 # Installing Guinea Pigs
 
-Two jars go on **every** machine that plays together: **Fabric API** and
-**Guinea Pigs**. Both machines must run identical versions of both. A mismatch
-shows up as a failed connection or missing guinea pigs, not a helpful error.
+You need **Minecraft Java Edition 26.2**. Not Bedrock, not another version — the
+mod refuses to load on anything else.
 
-- Minecraft **26.2** exactly
-- Fabric Loader **0.19.3** or newer
-- Fabric API **0.158.0+26.2**
-- Guinea Pigs **0.1.0** — `build/libs/guineapigs-0.1.0.jar`
+Everyone who plays together needs the same mod jar. Guinea pigs are real
+entities, so a player without the mod sees nothing where they stand.
 
-Download Fabric API for 26.2 from <https://modrinth.com/mod/fabric-api>.
+Pick your launcher:
 
-## Rein — official Minecraft launcher
+- [Lunar Client — Windows and Mac](#lunar-client)
+- [Official Minecraft launcher — Mac](#official-launcher--mac)
+- [Official Minecraft launcher — Windows](#official-launcher--windows)
 
-1. Get the Fabric installer from <https://fabricmc.net/use/installer/>.
-2. Run it, choose **Client**, Minecraft version **26.2**, and install.
-3. Open the launcher; a "fabric-loader-26.2" installation appears. Launch it
-   once so it creates its folders, then quit.
-4. Put both jars in the mods folder:
+Download the jar from the [Releases page](../../releases).
 
-   ```
-   ~/Library/Application Support/minecraft/mods
-   ```
+---
 
-   Open it quickly with:
+## Lunar Client
+
+Lunar runs Fabric mods on 26.2 — confirmed working, it launches as
+"Lunar Client 26.2 with Fabric".
+
+**Lunar already bundles Fabric API**, so this mod's jar is the only file to add.
+
+1. Open Lunar Client.
+2. Click the small **chevron** beside **Launch Game** to open the version picker.
+3. Choose the **Lunar 26** card.
+4. Set **Version** to **26.2**.
+5. Under **Loaders**, make sure **Fabric** is selected — the second icon, beside
+   the grass block.
+6. Click **Launch Game** once, let it reach the title screen, then quit. This
+   first run creates the profile folder.
+7. Put `guineapigs-<version>.jar` in the profile's mods folder:
+
+   | Platform | Folder |
+   |---|---|
+   | Mac | `~/.lunarclient/profiles/26/mods/fabric-26.2/` |
+   | Windows | `%USERPROFILE%\.lunarclient\profiles\26\mods\fabric-26.2\` |
+
+   Dragging the jar into Lunar's own **Mods** panel works too.
+8. Launch again.
+
+Lunar's profile has a toggle between an **isolated profile** and **using global
+.minecraft**. On the global setting it shares worlds and mods with the official
+launcher, which is convenient if you use both.
+
+---
+
+## Official launcher — Mac
+
+1. Download the Fabric installer from <https://fabricmc.net/use/installer/>.
+2. Run it. On the **Client** tab set **Minecraft Version** to **26.2**, then
+   **Install**.
+3. Open the Minecraft launcher. A **fabric-loader-26.2** installation appears in
+   the dropdown beside Play. Select it, launch once, then quit — this creates
+   the folders.
+4. Open the mods folder:
 
    ```bash
    mkdir -p ~/Library/Application\ Support/minecraft/mods && open ~/Library/Application\ Support/minecraft/mods
    ```
 
-5. Launch the Fabric installation. The title screen should list two mods.
+5. Put **two** jars in it:
+   - `guineapigs-<version>.jar`
+   - **Fabric API** for 26.2, from <https://modrinth.com/mod/fabric-api>
+6. Launch the `fabric-loader-26.2` installation.
 
-Your vanilla 26.2 installation is untouched — Fabric is a separate entry in the
-launcher, and you can switch back at any time.
+The launcher warns that you are running a modified installation. That is normal
+for any mod; accept it to continue.
 
-## Son — Lunar Client works
+Your vanilla installation is untouched — Fabric is a separate entry in the
+dropdown, and you can switch back at any time.
 
-Verified on 2026-08-23 by actually running it: Lunar Client launches
-**"Lunar Client 26.2 with Fabric"**, and this mod loads inside it.
+---
 
-An earlier note in this repo claimed the opposite. That was wrong — it was
-inferred from a single launch that happened to be on 1.21.11, not from what
-Lunar offers. Lunar's version picker has a **Lunar 26** entry whose version
-dropdown includes 26.2, with Fabric selectable as a loader.
+## Official launcher — Windows
 
-Steps:
-
-1. Open Lunar Client and go to the version picker (the chevron beside
-   **Launch Game**).
-2. Pick the **Lunar 26** card.
-3. Set **Version** to **26.2**.
-4. Make sure **Fabric** is selected under **Loaders** (the second icon, next
-   to the grass block).
-5. Launch once. That creates the profile folder.
-6. Drop `guineapigs-0.1.0.jar` into:
+1. Download the Fabric installer (`.exe`) from
+   <https://fabricmc.net/use/installer/>.
+2. Run it. On the **Client** tab set **Minecraft Version** to **26.2**, then
+   **Install**. If it complains about Java, install a JDK 21 or newer first,
+   for example from <https://adoptium.net>.
+3. Open the Minecraft launcher, select the **fabric-loader-26.2** installation,
+   launch once, then quit.
+4. Open the mods folder — press `Win + R`, paste the following, press Enter:
 
    ```
-   ~/.lunarclient/profiles/26/mods/fabric-26.2/
+   %APPDATA%\.minecraft\mods
    ```
 
-   On Windows the equivalent is `%USERPROFILE%\.lunarclient\profiles\26\mods\fabric-26.2\`.
-   You can also drag it in through Lunar's own Mods panel.
-7. Relaunch. A mod added while the game is running is not picked up.
+   Create the folder if it is not there.
+5. Put **two** jars in it:
+   - `guineapigs-<version>.jar`
+   - **Fabric API** for 26.2, from <https://modrinth.com/mod/fabric-api>
+6. Launch the `fabric-loader-26.2` installation.
 
-**He does not need to install Fabric API separately.** Lunar's 26.2 Fabric
-profile already ships `fabric-api-0.158.0+26.2`, the exact version this mod is
-built against. Only this one jar is needed on his side.
+---
 
-Lunar's profile has a toggle between an **isolated profile** and **using global
-.minecraft**. With the global setting it shares worlds and mods with the normal
-launcher, which is convenient if he also uses that.
+## Checking it worked
+
+On the title screen the bottom left should read **"Minecraft 26.2 (Modded)"**.
+
+In a world, press `T` and start typing:
+
+```
+/summon guineapigs:
+```
+
+If it autocompletes, the mod is loaded. Then try:
+
+```
+/summon guineapigs:guinea_pig ~ ~ ~ {variant:"guineapigs:himalayan"}
+```
+
+Himalayan has a pale body with a dark head and feet, which makes it the quickest
+way to see that textures are mapping correctly.
+
+Guinea pigs also generate naturally in **Meadow**, **Plains**, **Savanna** and
+**Sparse Jungle**, in groups of 3–6.
+
+---
 
 ## Playing together
 
-The person hosting needs the mods; so does everyone joining. Guinea pigs are
-real entities, so a client without the mod cannot see them at all.
+Whoever hosts the world needs the mod, and so does everyone joining. That
+applies to a dedicated server, to "Open to LAN" from single player, and to
+Lunar.
+
+Everyone must run the **same version** of the mod. A mismatch shows up as a
+failed connection or missing animals rather than a clear error.
+
+For a dedicated server, put the jar in the server's `mods` folder alongside
+Fabric API, on a Fabric server for 26.2.
+
+---
+
+## Troubleshooting
+
+**The game closes at startup, or reports an incompatible mod set.**
+The mod needs exactly Minecraft 26.2 and Fabric Loader 0.19.3 or newer. On the
+official launcher it also needs Fabric API — the most common omission.
+
+**The mod does not appear after adding it.**
+It was probably added while the game was running. Quit fully and relaunch.
+
+**One player cannot see the guinea pigs.**
+That player has no mod, or a different version of it.
+
+**No guinea pigs anywhere.**
+They spawn in four biomes only, and only in newly generated chunks. In an
+existing world, explore further out or use the spawn egg.
+
+---
 
 ## Adding your own coat
 
-A coat is one JSON file plus one PNG. No rebuild, no new jar.
+A coat is one JSON file plus one PNG. No rebuild, no new jar, no Java.
 
 In a world's `datapacks/<yourpack>/` folder:
 
@@ -97,11 +174,12 @@ data/guineapigs/guineapigs/variant/mycoat.json
 ```
 
 The texture goes in a resource pack at
-`assets/guineapigs/textures/entity/guinea_pig/mycoat.png`, 64×32, matching the
-layout in `tools/generate_textures.py`. Easiest route: copy an existing coat
-PNG from the jar and recolour it.
+`assets/guineapigs/textures/entity/guinea_pig/mycoat.png`, 64×32, following the
+layout in `tools/generate_textures.py`. The easiest start is to copy an existing
+coat PNG out of the jar and recolour it.
 
-To restrict a coat to a biome, raise its priority and add a condition:
+To make a coat favour one biome, give it a higher-priority condition and keep a
+fallback:
 
 ```json
 "spawn_conditions": [

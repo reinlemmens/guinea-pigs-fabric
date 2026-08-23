@@ -1,13 +1,22 @@
 # Guinea Pigs — Fabric mod for Minecraft 26.2
 
 **Date:** 2026-08-22
-**Status:** Approved design
+**Status:** Historical — the design as approved before implementation.
+
+> Kept as a record of the original plan, not as current documentation. Several
+> details were overtaken by what the 26.2 jar actually contained: Minecraft 26.2
+> ships unobfuscated so no mappings are needed, `spawn_weight` became vanilla's
+> selector *priority*, follow range rose from 10 to 24, spawn groups from 2–4 to
+> 3–6, and meat, herd behaviour and a spawn egg were added after play testing.
+> For what the mod does now see the [README](../../../README.md); for how it was
+> built and what changed, see the execution record at the end of the
+> [implementation plan](../plans/2026-08-22-guinea-pigs-fabric.md).
 
 ## Purpose
 
-Add tameable guinea pigs to Minecraft Java 26.2 so two players — one on the
-vanilla launcher with Fabric, one on Lunar Client hosting an Open-to-LAN world —
-can find, tame, and breed them together.
+Add tameable guinea pigs to Minecraft Java 26.2 so players on the official
+launcher and on Lunar Client can find, tame, and breed them together, including
+on a world opened to LAN.
 
 This is original work, not a port. The mod that prompted it (Giddy Guinea Pigs)
 is Forge 1.20.1 only, All Rights Reserved, and depends on three other mods. Its
@@ -139,9 +148,10 @@ A manual checklist covering these lives in the repo.
 
 ## Delivery
 
-One jar. Rein installs Fabric plus Fabric API plus this jar through the vanilla
-launcher. His son drags Fabric API and this jar into Lunar Client's mods panel
-for 26.2. Both must run identical versions of both jars.
+One jar. On the official launcher, install Fabric, then Fabric API and this jar
+into the mods folder. On Lunar Client, pick Lunar 26 / version 26.2 / loader
+Fabric and add this jar to the profile's mods folder — Lunar already bundles
+Fabric API. Everyone must run identical versions.
 
 ## Risks
 
@@ -151,9 +161,8 @@ the compiler rather than recall. This is the dominant time cost and cannot be
 estimated away.
 
 **Lunar Client compatibility is unproven.** Lunar documents that not all mods
-work. Staying mixin-free is the hedge; the real answer arrives when the son
-installs it. If Lunar rejects the jar, the fallback is Fabric through a standard
-launcher on his side, which costs him his Lunar features.
+work. Staying mixin-free is the hedge. *(Resolved after the fact: Lunar runs
+"Lunar Client 26.2 with Fabric" and loads this mod without trouble.)*
 
 **Mojang mappings, not Yarn.** Most community references use Yarn names, so
 every borrowed example needs translating.
