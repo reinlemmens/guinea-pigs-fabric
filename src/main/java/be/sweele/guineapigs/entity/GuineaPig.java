@@ -159,6 +159,11 @@ public class GuineaPig extends TamableAnimal {
                 }
                 return InteractionResult.SUCCESS;
             }
+            // A wild guinea pig can be scooped up too — you do not have to tame
+            // one first to carry it home.
+            if (held.isEmpty()) {
+                return this.pickUp(player);
+            }
             return InteractionResult.PASS;
         }
 

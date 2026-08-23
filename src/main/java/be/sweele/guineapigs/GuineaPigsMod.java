@@ -38,7 +38,9 @@ public class GuineaPigsMod implements ModInitializer {
             BuiltInRegistries.ENTITY_TYPE,
             GUINEA_PIG_KEY,
             EntityType.Builder.<GuineaPig>of(GuineaPig::new, MobCategory.CREATURE)
-                    .sized(0.4F, 0.3F)
+                    // Matches the model: 10px deep, 8px tall including legs.
+                    // A smaller box than the visible animal makes it fiddly to click.
+                    .sized(0.6F, 0.5F)
                     .build(GUINEA_PIG_KEY));
 
     public static final ResourceKey<Item> GUINEA_PIG_SPAWN_EGG_KEY =
