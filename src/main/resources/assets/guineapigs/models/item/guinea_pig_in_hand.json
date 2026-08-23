@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "guineapigs:item/guinea_pig_in_hand" }
+}

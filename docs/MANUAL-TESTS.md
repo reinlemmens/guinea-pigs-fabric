@@ -58,11 +58,11 @@ passed. Re-run them with `./gradlew runServer` if you change the relevant code.
 
 ### Carrying and petting — needs a player
 
-- [ ] Right-clicking a tamed guinea pig with an empty hand picks it up
-- [ ] It rides at a sensible height — not inside your head, not at your ankles
-- [ ] Sneaking sets it down, and it lands somewhere reachable
-- [ ] You cannot pick up a second one while carrying
-- [ ] Entering water, a boat or a bed sets it down rather than glitching
+- [ ] Right-clicking any guinea pig with an empty hand picks it up as an item
+- [ ] Right-clicking a block sets it back down, facing you
+- [ ] The one you set down has the same coat, name, age and owner as before
+- [ ] A carried guinea pig survives being put in a chest and taken out again
+- [ ] Picking up a baby gives back a baby, not an adult
 - [ ] Sneak + right-click still toggles sitting
 - [ ] Right-clicking a sitting guinea pig pets it — hearts, squeak, no spam when
       the button is held

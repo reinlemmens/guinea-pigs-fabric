@@ -21,8 +21,9 @@ of beeldmateriaal uit overgenomen.
 - Temmen met wortels, ongeveer één op de drie pogingen
 - Fokken met wortel, biet of paardenbloem; het jong erft de vacht van een ouder,
   met 1 kans op 20 op een andere. Baby's zijn 60% van de grootte
-- **Rechtsklik** elke cavia met lege hand om hem **op te pakken** — hij
-  rijdt op borsthoogte mee. **Sluipen** zet hem neer. Eén tegelijk.
+- **Rechtsklik** elke cavia met lege hand om hem **op te pakken** — hij wordt
+  een voorwerp dat je draagt, met vacht, naam, leeftijd en eigenaar erin.
+  **Rechtsklik op een blok** om hem weer neer te zetten
 - **Sluipen + rechtsklik** laat hem **zitten**; nogmaals en hij staat weer op
 - **Rechtsklik een zittende** cavia om te **aaien** — hartjes en een piepje
 - Rauw en gebakken caviavlees aan een spies, te bereiden in oven, rookoven of

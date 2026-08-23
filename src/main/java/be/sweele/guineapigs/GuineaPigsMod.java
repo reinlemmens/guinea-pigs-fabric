@@ -1,6 +1,7 @@
 package be.sweele.guineapigs;
 
 import be.sweele.guineapigs.entity.GuineaPig;
+import be.sweele.guineapigs.item.GuineaPigInHandItem;
 import be.sweele.guineapigs.variant.GuineaPigVariant;
 import be.sweele.guineapigs.variant.GuineaPigVariants;
 import net.fabricmc.api.ModInitializer;
@@ -73,6 +74,16 @@ public class GuineaPigsMod implements ModInitializer {
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build())
                     .setId(COOKED_GUINEA_PIG_KEY)));
 
+    public static final ResourceKey<Item> GUINEA_PIG_IN_HAND_KEY =
+            ResourceKey.create(Registries.ITEM, id("guinea_pig_in_hand"));
+
+    public static final Item GUINEA_PIG_IN_HAND = Registry.register(
+            BuiltInRegistries.ITEM,
+            GUINEA_PIG_IN_HAND_KEY,
+            new GuineaPigInHandItem(new Item.Properties()
+                    .stacksTo(1)
+                    .setId(GUINEA_PIG_IN_HAND_KEY)));
+
     /** Vanilla's tab keys are private, so address them by id. */
     private static ResourceKey<CreativeModeTab> vanillaTab(String name) {
         return ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace(name));
@@ -93,7 +104,10 @@ public class GuineaPigsMod implements ModInitializer {
         FabricDefaultAttributeRegistry.register(GUINEA_PIG, GuineaPig.createAttributes());
 
         CreativeModeTabEvents.modifyOutputEvent(vanillaTab("spawn_eggs"))
-                .register(out -> out.accept(GUINEA_PIG_SPAWN_EGG.getDefaultInstance()));
+                .register(out -> {
+                    out.accept(GUINEA_PIG_SPAWN_EGG.getDefaultInstance());
+                    out.accept(GUINEA_PIG_IN_HAND.getDefaultInstance());
+                });
         CreativeModeTabEvents.modifyOutputEvent(vanillaTab("food_and_drinks"))
                 .register(out -> {
                     out.accept(RAW_GUINEA_PIG.getDefaultInstance());

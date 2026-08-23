@@ -134,12 +134,12 @@ Jungle**, in groepen van 3–6.
 |---|---|
 | Temmen | Rechtsklik met een wortel, ongeveer één op drie |
 | Oppakken / dragen | Rechtsklik met lege hand — werkt ook bij wilde |
-| Neerzetten | Sluipen terwijl je draagt |
+| Neerzetten | Rechtsklik met de cavia op een blok |
 | Zitten / opstaan | Sluipen + rechtsklik |
 | Aaien | Rechtsklik op een **zittende** cavia |
 | Fokken | Geef er twee een wortel, biet of paardenbloem |
 
-Elke cavia kun je oppakken, tam of niet. Laten zitten en aaien kan alleen de eigenaar van een tamme. Dragen
+Elke cavia kun je oppakken, tam of niet. Een gedragen cavia is een voorwerp, dus je kunt hem in een kist leggen of aan iemand geven, en vacht, naam, leeftijd en eigenaar blijven behouden. Laten zitten en aaien kan alleen de eigenaar van een tamme. Dragen
 stopt zodra je het water in gaat, in een boot stapt of gaat slapen.
 
 ---

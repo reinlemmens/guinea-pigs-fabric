@@ -100,12 +100,47 @@ def spawn_egg(base, spot, seed):
     return px
 
 
+def guinea_pig_in_hand(body, belly, seed):
+    """A guinea pig curled up in your hands, seen from the side."""
+    px = blank()
+    rand = rng(seed)
+    dark = tuple(int(v * 0.62) for v in body)
+
+    # Loaf-shaped body.
+    cx, cy, rx, ry = 8.0, 8.6, 5.0, 3.4
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0:
+                lower = y > cy
+                c = belly if lower else body
+                put(px, x, y, tuple(min(255, int(v * (0.95 + 0.1 * rand()))) for v in c))
+
+    # Head at the left, slightly higher than the body.
+    hx, hy, hr = 4.0, 7.2, 2.5
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if ((x - hx) / hr) ** 2 + ((y - hy) / (hr - 0.3)) ** 2 <= 1.0:
+                put(px, x, y, body)
+
+    put(px, 3, 7, dark)          # eye
+    put(px, 2, 8, tuple(min(255, int(v * 1.25)) for v in belly))  # nose
+    for (ex, ey) in ((5, 5), (6, 5)):
+        put(px, ex, ey, dark)    # ear
+
+    # Feet peeking out underneath.
+    for fx in (6, 10):
+        put(px, fx, 12, dark)
+    return px
+
+
 ICONS = {
     "raw_guinea_pig": lambda: skewer(
         (0xCE, 0x7C, 0x82), (0xAB, 0x5B, 0x63), (0x5A, 0x33, 0x2C), 11, cooked=False),
     "cooked_guinea_pig": lambda: skewer(
         (0xA9, 0x6A, 0x33), (0x7E, 0x48, 0x1F), (0x4A, 0x2A, 0x14), 29, cooked=True),
     "guinea_pig_spawn_egg": lambda: spawn_egg((0xC2, 0x6B, 0x2E), (0xEE, 0xE8, 0xDE), 47),
+    "guinea_pig_in_hand": lambda: guinea_pig_in_hand(
+        (0xC2, 0x6B, 0x2E), (0xE8, 0xD2, 0xA0), 63),
 }
 
 

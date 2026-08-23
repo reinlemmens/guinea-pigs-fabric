@@ -2,6 +2,7 @@ package be.sweele.guineapigs.entity;
 
 import be.sweele.guineapigs.GuineaPigsMod;
 import be.sweele.guineapigs.variant.GuineaPigVariant;
+import be.sweele.guineapigs.item.GuineaPigInHandItem;
 import be.sweele.guineapigs.variant.GuineaPigVariants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -53,10 +54,6 @@ public class GuineaPig extends TamableAnimal {
     public static final int MUTATION_CHANCE_DENOMINATOR = 20;
     /** Ticks between pets, so holding the button does not spam hearts. */
     private static final int PET_COOLDOWN_TICKS = 20;
-    /** Offset that lifts a carried guinea pig to about chest height. */
-    private static final net.minecraft.world.phys.Vec3 CARRY_OFFSET =
-            new net.minecraft.world.phys.Vec3(0.0D, -1.0D, -0.35D);
-
     private int petCooldown;
 
     public static final TagKey<net.minecraft.world.item.Item> FOOD_TAG =
@@ -174,7 +171,6 @@ public class GuineaPig extends TamableAnimal {
         if (this.isOwnedBy(player) && held.isEmpty()) {
             if (player.isShiftKeyDown()) {
                 if (!this.level().isClientSide()) {
-                    this.stopRiding();
                     this.setOrderedToSit(!this.isOrderedToSit());
                     this.jumping = false;
                     this.navigation.stop();
@@ -205,44 +201,20 @@ public class GuineaPig extends TamableAnimal {
         return InteractionResult.SUCCESS;
     }
 
+    /**
+     * Packs the animal into an item the player carries. Not a passenger:
+     * Minecraft refuses to let anything ride a player.
+     */
     private InteractionResult pickUp(Player player) {
         if (!this.level().isClientSide()) {
-            if (isCarrying(player)) {
-                // One at a time; otherwise they stack into a tower.
-                return InteractionResult.CONSUME;
+            ItemStack carried = GuineaPigInHandItem.of(this);
+            if (!player.addItem(carried)) {
+                player.drop(carried, false);
             }
-            this.setOrderedToSit(false);
-            this.navigation.stop();
-            this.startRiding(player, true, false);
+            this.playSound(SoundEvents.RABBIT_AMBIENT, 0.7F, 1.4F);
+            this.discard();
         }
         return InteractionResult.SUCCESS;
-    }
-
-    /** True when this player already has a guinea pig aboard. */
-    public static boolean isCarrying(Player player) {
-        for (net.minecraft.world.entity.Entity passenger : player.getPassengers()) {
-            if (passenger instanceof GuineaPig) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean isBeingCarried() {
-        return this.getVehicle() instanceof Player;
-    }
-
-    /**
-     * Where the animal sits on its carrier. The player's own attachment point
-     * cannot be changed without a mixin, but a passenger may offset itself,
-     * which is enough to lift it to chest height.
-     */
-    @Override
-    public net.minecraft.world.phys.Vec3 getVehicleAttachmentPoint(net.minecraft.world.entity.Entity vehicle) {
-        if (vehicle instanceof Player) {
-            return CARRY_OFFSET;
-        }
-        return super.getVehicleAttachmentPoint(vehicle);
     }
 
     @Override
@@ -250,16 +222,6 @@ public class GuineaPig extends TamableAnimal {
         super.tick();
         if (this.petCooldown > 0) {
             this.petCooldown--;
-        }
-        if (!this.level().isClientSide() && this.getVehicle() instanceof Player carrier) {
-            // Sneaking sets the animal down; also bail out of anything unsafe.
-            if (carrier.isShiftKeyDown()
-                    || carrier.isInWater()
-                    || carrier.isPassenger()
-                    || carrier.isSleeping()
-                    || !carrier.isAlive()) {
-                this.stopRiding();
-            }
         }
     }
 

@@ -21,7 +21,8 @@ work, not a port: no code or art is taken from it.
 - Breeding with carrot, beetroot or dandelion; the baby inherits a parent's
   coat, with a 1-in-20 chance of a different one. Babies render at 60%
 - **Right-click** any guinea pig with an empty hand to **pick it up** — it
-  rides along at chest height. **Sneak** to set it down. One at a time.
+  becomes an item you carry, keeping its coat, name, age and owner.
+  **Right-click a block** to set it down again
 - **Sneak + right-click** to make it **sit**; the same again stands it up
 - **Right-click a sitting** guinea pig to **pet** it — hearts and a squeak
 - Raw and cooked guinea pig — served on a skewer, cookable in furnace, smoker

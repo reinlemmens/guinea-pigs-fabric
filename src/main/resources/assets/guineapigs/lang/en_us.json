@@ -2,5 +2,6 @@
   "entity.guineapigs.guinea_pig": "Guinea Pig",
   "item.guineapigs.guinea_pig_spawn_egg": "Guinea Pig Spawn Egg",
   "item.guineapigs.raw_guinea_pig": "Raw Guinea Pig",
-  "item.guineapigs.cooked_guinea_pig": "Cooked Guinea Pig"
+  "item.guineapigs.cooked_guinea_pig": "Cooked Guinea Pig",
+  "item.guineapigs.guinea_pig_in_hand": "Guinea Pig"
 }

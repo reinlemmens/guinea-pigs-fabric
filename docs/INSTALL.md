@@ -129,12 +129,12 @@ Guinea pigs also generate naturally in **Meadow**, **Plains**, **Savanna** and
 |---|---|
 | Tame | Right-click with a carrot, roughly one try in three |
 | Pick up / carry | Right-click with an empty hand — works on wild ones too |
-| Put down | Sneak while carrying |
+| Put down | Right-click a block with the carried guinea pig |
 | Sit / stand | Sneak + right-click |
 | Pet | Right-click a **sitting** guinea pig |
 | Breed | Feed two of them a carrot, beetroot or dandelion |
 
-Any guinea pig can be picked up, tame or not. Sitting and petting are for the owner of a tamed one. Carrying one is
+Any guinea pig can be picked up, tame or not. A carried guinea pig is an item, so it can go in a chest or be handed to someone else, and it keeps its coat, name, age and owner. Sitting and petting are for the owner of a tamed one. Carrying one is
 interrupted by entering water, boarding a boat or going to sleep.
 
 ---
